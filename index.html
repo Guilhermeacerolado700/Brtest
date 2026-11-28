@@ -1061,8 +1061,7 @@ const SEED = [
  {id:'q5', name:'Ricardo S.', question:'Vocês têm carregador turbo para iPhone 15?', answer:'', status:'pending', createdAt:now-1*DAY, answeredAt:null},
  {id:'q6', name:'Marina T.', question:'Fazem entrega de capinha no bairro ou só retirada na loja?', answer:'', status:'pending', createdAt:now-3*36e5, answeredAt:null}
 ];
-let qa = store.get(QA_KEY, null);
-if(!Array.isArray(qa) || !qa.length){ qa = SEED; store.set(QA_KEY, qa); }
+let qa = [];
 let isAdmin = session.get('brtest_admin') === '1';
 async function checkSession() {
   if(!supabase) return;
@@ -1070,22 +1069,27 @@ async function checkSession() {
   isAdmin = !!data.session;
   if (isAdmin) session.set('brtest_admin', '1');
   else session.del('brtest_admin');
+  await loadQA();
   renderQA();
+}
+async function loadQA() {
+  if(!supabase) return;
+  const { data, error } = await supabase.from('qa').select('*').order('created_at', { ascending: false });
+  if(!error && data) qa = data.map(r => ({ ...r, createdAt: r.created_at, answeredAt: r.answered_at }));
 }
 if(supabase){
   supabase.auth.onAuthStateChange((_event, s) => {
     isAdmin = !!s;
     if (isAdmin) session.set('brtest_admin', '1');
     else session.del('brtest_admin');
-    renderQA();
+    loadQA().then(renderQA);
   });
 }
 let qaTab = 'pending', editingId = null, confirmDel = null, delTimer = null;
-const saveQA = () => store.set(QA_KEY, qa);
+const saveQA = () => {};
 
 const icoCheck = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
 function qaCard(q){
-  const initial = esc((q.name||'?').trim().charAt(0).toUpperCase());
   let body = '';
   if(isAdmin){
     if(q.status==='answered' && editingId!==q.id){
@@ -1135,7 +1139,7 @@ $('#qaTabs').addEventListener('click', e=>{
   const b = e.target.closest('[data-tab]'); if(!b) return;
   qaTab = b.dataset.tab; editingId = null; confirmDel = null; renderQA();
 });
-$('#qaList').addEventListener('click', e=>{
+$('#qaList').addEventListener('click', async e=>{
   const btn = e.target.closest('[data-act]'); if(!btn || !isAdmin) return;
   const id = btn.dataset.id, act = btn.dataset.act;
   const q = qa.find(x=>x.id===id); if(!q) return;
@@ -1143,8 +1147,10 @@ $('#qaList').addEventListener('click', e=>{
     const ta = $('#ta-'+id);
     const val = ta ? ta.value.trim() : '';
     if(val.length < 5){ toast('Escreva uma resposta com pelo menos 5 caracteres.','error'); if(ta) ta.focus(); return; }
-    q.answer = val; q.status = 'answered'; q.answeredAt = Date.now();
-    editingId = null; saveQA(); renderQA();
+    q.answer = val; q.status = 'answered'; q.answeredAt = new Date().toISOString();
+    editingId = null;
+    if(supabase) await supabase.from('qa').update({ answer: val, status: 'answered', answered_at: new Date().toISOString() }).eq('id', id);
+    renderQA();
     toast(act==='save' ? 'Resposta atualizada.' : 'Resposta publicada para todos os visitantes.','success');
   }
   else if(act==='edit'){ editingId = id; confirmDel = null; renderQA(); const ta=$('#ta-'+id); if(ta){ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);} }
@@ -1156,17 +1162,19 @@ $('#qaList').addEventListener('click', e=>{
       delTimer = setTimeout(()=>{ if(confirmDel===id){ confirmDel=null; renderQA(); } }, 3200);
     } else {
       qa = qa.filter(x=>x.id!==id); confirmDel = null; editingId = null;
-      saveQA(); renderQA(); toast('Pergunta excluída.','info');
+      if(supabase) await supabase.from('qa').delete().eq('id', id);
+      renderQA(); toast('Pergunta excluída.','info');
     }
   }
 });
-$('#qaForm').addEventListener('submit', e=>{
+$('#qaForm').addEventListener('submit', async e=>{
   e.preventDefault();
   const name = $('#qaName').value.trim(), question = $('#qaQuestion').value.trim();
   if(name.length < 2){ toast('Digite seu nome para enviar a pergunta.','error'); $('#qaName').focus(); return; }
   if(question.length < 10){ toast('Sua pergunta precisa ter pelo menos 10 caracteres.','error'); $('#qaQuestion').focus(); return; }
-  qa.push({ id:'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), name, question, answer:'', status:'pending', createdAt:Date.now(), answeredAt:null });
-  saveQA();
+  const newId = 'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  qa.push({ id:newId, name, question, answer:'', status:'pending', created_at:new Date().toISOString(), answered_at:null });
+  if(supabase) await supabase.from('qa').insert([{ id:newId, name, question, status:'pending' }]);
   $('#qaName').value=''; $('#qaQuestion').value='';
   const note = $('#qaNote'); note.hidden = false;
   setTimeout(()=>{ note.hidden = true; }, 6000);
