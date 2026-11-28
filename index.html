@@ -1090,6 +1090,7 @@ const saveQA = () => {};
 
 const icoCheck = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
 function qaCard(q){
+  const initial = esc((q.name||'?').trim().charAt(0).toUpperCase());
   let body = '';
   if(isAdmin){
     if(q.status==='answered' && editingId!==q.id){
@@ -1173,7 +1174,7 @@ $('#qaForm').addEventListener('submit', async e=>{
   if(name.length < 2){ toast('Digite seu nome para enviar a pergunta.','error'); $('#qaName').focus(); return; }
   if(question.length < 10){ toast('Sua pergunta precisa ter pelo menos 10 caracteres.','error'); $('#qaQuestion').focus(); return; }
   const newId = 'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  qa.push({ id:newId, name, question, answer:'', status:'pending', created_at:new Date().toISOString(), answered_at:null });
+  qa.push({ id:newId, name, question, answer:'', status:'pending', created_at:new Date().toISOString(), answered_at:null, createdAt:new Date().toISOString(), answeredAt:null });
   if(supabase) await supabase.from('qa').insert([{ id:newId, name, question, status:'pending' }]);
   $('#qaName').value=''; $('#qaQuestion').value='';
   const note = $('#qaNote'); note.hidden = false;
