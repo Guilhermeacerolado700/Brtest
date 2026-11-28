@@ -473,6 +473,7 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
   html{scroll-behavior:auto}
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -883,16 +884,19 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
     <p>Acesso da equipe BR Test+ para responder e gerenciar as perguntas dos clientes.</p>
     <form id="adminForm" novalidate>
       <div class="field">
-        <label for="adminPw">Senha de acesso</label>
-        <input id="adminPw" type="password" placeholder="Digite a senha" autocomplete="current-password">
+        <label for="adminEmail">E-mail</label>
+        <input id="adminEmail" type="email" placeholder="admin@brtest.com" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="adminPw">Senha</label>
+        <input id="adminPw" type="password" placeholder="Digite a senha" autocomplete="current-password" required>
       </div>
       <button type="submit" class="btn btn-gold" style="width:100%">Entrar no painel</button>
       <div id="adminErr" hidden>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5m0 3.5v.1"/></svg>
-        Senha incorreta. Tente novamente.
+        Login inválido. Tente novamente.
       </div>
     </form>
-    <p class="modal-hint">Senha padrão de demonstração: <code>brtest2026</code></p>
   </div>
 </div>
 
@@ -907,7 +911,9 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
 const $  = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const WA_NUM = '5567998938299';
-const ADMIN_PASS = 'brtest2026';
+const SUPABASE_URL = 'https://btcwcgvbiswotiuyjlat.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_KCtaqELk9HWVQUcy0KGWzg_pDZI3aJL';
+const supabase = (window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const waHref = m => 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(m);
 const money  = v => 'R$ ' + v.toFixed(2).replace('.', ',');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1058,6 +1064,22 @@ const SEED = [
 let qa = store.get(QA_KEY, null);
 if(!Array.isArray(qa) || !qa.length){ qa = SEED; store.set(QA_KEY, qa); }
 let isAdmin = session.get('brtest_admin') === '1';
+async function checkSession() {
+  if(!supabase) return;
+  const { data } = await supabase.auth.getSession();
+  isAdmin = !!data.session;
+  if (isAdmin) session.set('brtest_admin', '1');
+  else session.del('brtest_admin');
+  renderQA();
+}
+if(supabase){
+  supabase.auth.onAuthStateChange((_event, s) => {
+    isAdmin = !!s;
+    if (isAdmin) session.set('brtest_admin', '1');
+    else session.del('brtest_admin');
+    renderQA();
+  });
+}
 let qaTab = 'pending', editingId = null, confirmDel = null, delTimer = null;
 const saveQA = () => store.set(QA_KEY, qa);
 
@@ -1155,10 +1177,11 @@ $('#qaForm').addEventListener('submit', e=>{
 
 /* ---------- modal admin ---------- */
 const modal = $('#adminModal');
-function openModal(){ modal.classList.add('open'); document.body.classList.add('lock'); $('#adminErr').hidden = true; setTimeout(()=>$('#adminPw').focus(), 250); }
+function openModal(){ modal.classList.add('open'); document.body.classList.add('lock'); $('#adminErr').hidden = true; setTimeout(()=>$('#adminEmail').focus(), 250); }
 function closeModal(){ modal.classList.remove('open'); document.body.classList.remove('lock'); $('#adminPw').value=''; }
 function tryAdmin(){
   if(isAdmin){
+    if(supabase) supabase.auth.signOut();
     isAdmin = false; session.del('brtest_admin'); editingId = null; confirmDel = null;
     renderQA(); toast('Você saiu do modo administrador.','info');
   } else openModal();
@@ -1167,16 +1190,20 @@ $('#adminBtn').addEventListener('click', tryAdmin);
 $$('[data-open-admin]').forEach(b=>b.addEventListener('click', tryAdmin));
 $('#adminClose').addEventListener('click', closeModal);
 modal.addEventListener('click', e=>{ if(e.target===modal) closeModal(); });
-$('#adminForm').addEventListener('submit', e=>{
+$('#adminForm').addEventListener('submit', async e=>{
   e.preventDefault();
-  if($('#adminPw').value === ADMIN_PASS){
-    isAdmin = true; session.set('brtest_admin','1'); qaTab = 'pending';
-    closeModal(); renderQA(); toast('Modo administrador ativado. Bem-vindo, equipe BR Test+!','success');
-  } else {
+  if(!supabase){ $('#adminErr').hidden = false; return; }
+  const email = $('#adminEmail') ? $('#adminEmail').value.trim() : '';
+  const password = $('#adminPw').value;
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if(error){
     $('#adminErr').hidden = false;
     const card = $('#adminCard'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
     $('#adminPw').select();
+    return;
   }
+  isAdmin = true; session.set('brtest_admin','1'); qaTab = 'pending';
+  closeModal(); renderQA(); toast('Modo administrador ativado. Bem-vindo, equipe BR Test+!','success');
 });
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape'){ closeModal(); closeMenu(); }
@@ -1260,7 +1287,7 @@ $$('#mobileMenu a').forEach(a=>a.addEventListener('click', closeMenu));
 $('#year').textContent = new Date().getFullYear();
 renderChips();
 renderProducts();
-renderQA();
+if(supabase) checkSession(); else renderQA();
 })();
 </script>
 </body>
