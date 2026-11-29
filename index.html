@@ -103,6 +103,8 @@ nav.scrolled{background:rgba(6,13,31,.82);backdrop-filter:blur(16px);-webkit-bac
 .btn-ghost:hover{border-color:var(--line-gold);color:var(--gold);transform:translateY(-2px)}
 .btn-wa{background:linear-gradient(135deg,#2EE87A,var(--wa));color:#04220F;box-shadow:0 10px 28px -10px rgba(37,211,102,.55)}
 .btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(37,211,102,.7)}
+.btn-ig{background:linear-gradient(135deg,#FEDA75,#FA7E1E 32%,#D62976 65%,#962FBF);color:#fff;box-shadow:0 10px 28px -10px rgba(214,41,118,.6)}
+.btn-ig:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(214,41,118,.75)}
 .btn-sm{padding:9px 15px;font-size:.85rem;border-radius:10px}
 .btn-danger{border-color:rgba(255,84,112,.4);color:var(--red)}
 .btn-danger:hover{background:rgba(255,84,112,.12)}
@@ -386,13 +388,7 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
 .ft-bottom b{color:var(--gold)}
 
 /* ============ FLOATING ============ */
-.wa-float{position:fixed;right:22px;bottom:22px;z-index:110;width:60px;height:60px;border-radius:50%;
-  background:linear-gradient(135deg,#2EE87A,var(--wa));display:flex;align-items:center;justify-content:center;color:#fff;
-  box-shadow:0 14px 34px -8px rgba(37,211,102,.65);transition:transform .25s}
-.wa-float:hover{transform:scale(1.1)}
-.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(37,211,102,.6);animation:ring 2.2s ease-out infinite}
-@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.65);opacity:0}}
-#toTop{position:fixed;right:30px;bottom:96px;z-index:110;width:44px;height:44px;border-radius:13px;border:1px solid var(--line-gold);
+#toTop{position:fixed;right:30px;bottom:30px;z-index:110;width:44px;height:44px;border-radius:13px;border:1px solid var(--line-gold);
   background:rgba(12,28,58,.9);color:var(--gold);display:flex;align-items:center;justify-content:center;
   opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s}
 #toTop.show{opacity:1;pointer-events:auto;transform:none}
@@ -467,8 +463,7 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
   .ft-grid{grid-template-columns:1fr}
   .cd{min-width:60px}.cd b{font-size:1.35rem}
   .countdown{gap:7px}
-  .wa-float{right:16px;bottom:16px;width:54px;height:54px}
-  #toTop{right:21px;bottom:82px}
+  #toTop{right:21px;bottom:22px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -501,6 +496,10 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
     <a class="btn btn-wa btn-sm nav-cta" data-wa="Olá! Vim pelo site da BR Test+ e gostaria de atendimento." target="_blank" rel="noopener">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15L2 22l5.2-1.36A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.86l-.3-.18-2.6.68.7-2.53-.2-.32A8 8 0 0 1 12 4Zm-3 3.5c-.2 0-.5.07-.7.35-.24.28-.9.9-.9 2.1s.94 2.4 1.07 2.57c.13.17 1.85 2.9 4.6 3.95 2.28.87 2.74.7 3.24.65.5-.05 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.24-.18-.5-.31s-1.6-.79-1.85-.88c-.25-.09-.43-.13-.6.14-.18.27-.7.88-.85 1.06-.16.18-.31.2-.58.07a7.3 7.3 0 0 1-2.15-1.33 8 8 0 0 1-1.49-1.85c-.15-.27-.02-.41.12-.55.12-.12.27-.31.4-.47.14-.16.18-.27.28-.45.09-.18.05-.34-.02-.48-.07-.13-.6-1.45-.83-1.98-.2-.48-.4-.42-.6-.42Z"/></svg>
       WhatsApp
+    </a>
+    <a class="btn btn-ig btn-sm nav-cta" href="https://www.instagram.com/br_test_dourados_ms_/" target="_blank" rel="noopener" aria-label="Instagram da BR Test+ Dourados">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      Instagram
     </a>
     <button id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
@@ -871,10 +870,6 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
 <button id="toTop" aria-label="Voltar ao topo">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
 </button>
-<a class="wa-float" data-wa="Olá! Vim pelo site da BR Test+ e gostaria de atendimento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15L2 22l5.2-1.36A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.86l-.3-.18-2.6.68.7-2.53-.2-.32A8 8 0 0 1 12 4Zm-3 3.5c-.2 0-.5.07-.7.35-.24.28-.9.9-.9 2.1s.94 2.4 1.07 2.57c.13.17 1.85 2.9 4.6 3.95 2.28.87 2.74.7 3.24.65.5-.05 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.24-.18-.5-.31s-1.6-.79-1.85-.88c-.25-.09-.43-.13-.6.14-.18.27-.7.88-.85 1.06-.16.18-.31.2-.58.07a7.3 7.3 0 0 1-2.15-1.33 8 8 0 0 1-1.49-1.85c-.15-.27-.02-.41.12-.55.12-.12.27-.31.4-.47.14-.16.18-.27.28-.45.09-.18.05-.34-.02-.48-.07-.13-.6-1.45-.83-1.98-.2-.48-.4-.42-.6-.42Z"/></svg>
-</a>
-
 <!-- ================= ADMIN MODAL ================= -->
 <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
   <div class="modal-card" id="adminCard">
