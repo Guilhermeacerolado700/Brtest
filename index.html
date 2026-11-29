@@ -103,7 +103,7 @@ nav.scrolled{background:rgba(6,13,31,.82);backdrop-filter:blur(16px);-webkit-bac
 .btn-ghost:hover{border-color:var(--line-gold);color:var(--gold);transform:translateY(-2px)}
 .btn-wa{background:linear-gradient(135deg,#2EE87A,var(--wa));color:#04220F;box-shadow:0 10px 28px -10px rgba(37,211,102,.55)}
 .btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(37,211,102,.7)}
-.btn-ig{background:linear-gradient(135deg,#FEDA75,#FA7E1E 32%,#D62976 65%,#962FBF);color:#fff;box-shadow:0 10px 28px -10px rgba(214,41,118,.6)}
+.btn-ig{background:linear-gradient(135deg,#FEDA75,#FA7E1E 32%,#D62976 65%,#962FBF);color:#fff;line-height:1.6;box-shadow:0 10px 28px -10px rgba(214,41,118,.6)}
 .btn-ig:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(214,41,118,.75)}
 .btn-sm{padding:9px 15px;font-size:.85rem;border-radius:10px}
 .btn-danger{border-color:rgba(255,84,112,.4);color:var(--red)}
@@ -411,6 +411,14 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
 #adminErr{display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--red);margin-top:12px}
 .modal-hint{margin-top:16px;font-size:.74rem;color:var(--dim);border-top:1px dashed var(--line);padding-top:14px}
 .modal-hint code{color:var(--gold);background:rgba(255,201,60,.1);padding:2px 7px;border-radius:6px;font-size:.78rem}
+.ig-card{max-width:460px}
+.ig-links{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.ig-links a{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+  background:rgba(10,23,48,.66);font-size:.9rem;font-weight:700;transition:border-color .25s,transform .25s,background .25s}
+.ig-links a:hover{border-color:var(--line-gold);background:rgba(255,201,60,.06);transform:translateX(3px)}
+.ig-links a svg{flex:none;color:var(--gold)}
+.ig-links a small{display:block;font-size:.72rem;font-weight:500;color:var(--dim);margin-top:2px}
+.ig-links a .ig-arrow{margin-left:auto;color:var(--dim);font-size:1rem}
 
 /* ============ TOASTS ============ */
 #toasts{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;width:min(92vw,460px)}
@@ -425,10 +433,9 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
 
 /* ============ RESPONSIVE ============ */
 @media (max-width:1024px){
-  .nav-in{gap:12px}
-  .nav-link{padding:8px 9px;font-size:.85rem}
-  .btn-ig span{display:none}
-  .btn-ig{padding:9px 11px}
+  .nav-in{gap:8px;padding:0 16px}
+  .nav-links{gap:0}
+  .nav-link{padding:8px 7px;font-size:.8rem}
   .svc-grid{grid-template-columns:repeat(2,1fr)}
   .p-grid{grid-template-columns:repeat(3,1fr)}
   .hero-in{grid-template-columns:1fr;gap:60px}
@@ -501,10 +508,10 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15L2 22l5.2-1.36A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.86l-.3-.18-2.6.68.7-2.53-.2-.32A8 8 0 0 1 12 4Zm-3 3.5c-.2 0-.5.07-.7.35-.24.28-.9.9-.9 2.1s.94 2.4 1.07 2.57c.13.17 1.85 2.9 4.6 3.95 2.28.87 2.74.7 3.24.65.5-.05 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.24-.18-.5-.31s-1.6-.79-1.85-.88c-.25-.09-.43-.13-.6.14-.18.27-.7.88-.85 1.06-.16.18-.31.2-.58.07a7.3 7.3 0 0 1-2.15-1.33 8 8 0 0 1-1.49-1.85c-.15-.27-.02-.41.12-.55.12-.12.27-.31.4-.47.14-.16.18-.27.28-.45.09-.18.05-.34-.02-.48-.07-.13-.6-1.45-.83-1.98-.2-.48-.4-.42-.6-.42Z"/></svg>
       WhatsApp
     </a>
-    <a class="btn btn-ig btn-sm nav-cta" href="https://www.instagram.com/br_test_dourados_ms_/" target="_blank" rel="noopener" aria-label="Instagram da BR Test+ Dourados">
+    <button id="igBtn" class="btn btn-ig btn-sm nav-cta" aria-label="Abrir Instagram da BR Test+" aria-expanded="false">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-      <span>Instagram</span>
-    </a>
+      Instagram
+    </button>
     <button id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
     </button>
@@ -901,6 +908,44 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
   </div>
 </div>
 
+<!-- ================= INSTAGRAM MODAL ================= -->
+<div class="modal" id="igModal" role="dialog" aria-modal="true" aria-labelledby="igTitle">
+  <div class="modal-card ig-card" id="igCard">
+    <button class="modal-x" id="igClose" aria-label="Fechar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span class="modal-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+    <h3 id="igTitle">Instagram BR Test+</h3>
+    <p>Escolha a loja e acompanhe novidades, promoções e lançamentos.</p>
+    <div class="ig-links">
+      <a href="https://www.instagram.com/brtestoficial_/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>BR Test Oficial<small>@brtestoficial_</small></span><span class="ig-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/brtestsidrocity/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>BR Test Loja Sidrolândia<small>@brtestsidrocity</small></span><span class="ig-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/brtest.navirai/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>BR Test Loja Naviraí<small>@brtest.navirai</small></span><span class="ig-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/br_test_dourados_ms_/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>BR Test Loja Dourados I<small>@br_test_dourados_ms_</small></span><span class="ig-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/br_test_dourados_loja2/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>BR Test Loja Dourados II<small>@br_test_dourados_loja2</small></span><span class="ig-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/brtest_campogrande/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>BR Test Loja Campo Grande<small>@brtest_campogrande</small></span><span class="ig-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</div>
+
 <div id="toasts" aria-live="polite"></div>
 
 <script>
@@ -1224,10 +1269,16 @@ $('#adminForm').addEventListener('submit', async e=>{
   isAdmin = true; session.set('brtest_admin','1'); qaTab = 'pending';
   closeModal(); renderQA(); toast('Modo administrador ativado. Bem-vindo, equipe BR Test+!','success');
 });
+/* ---------- modal instagram ---------- */
+const igModal = $('#igModal');
+function openIg(){ igModal.classList.add('open'); document.body.classList.add('lock'); $('#igBtn').setAttribute('aria-expanded','true'); }
+function closeIg(){ igModal.classList.remove('open'); document.body.classList.remove('lock'); $('#igBtn').setAttribute('aria-expanded','false'); }
+$('#igBtn').addEventListener('click', openIg);
+$('#igClose').addEventListener('click', closeIg);
+igModal.addEventListener('click', e=>{ if(e.target===igModal) closeIg(); });
 document.addEventListener('keydown', e=>{
-  if(e.key==='Escape'){ closeModal(); closeMenu(); }
+  if(e.key==='Escape'){ closeModal(); closeIg(); closeMenu(); }
 });
-
 /* ---------- toasts ---------- */
 const T_ICONS = {
  success:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16.5 9"/></svg>',
