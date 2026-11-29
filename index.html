@@ -347,6 +347,8 @@ h1 .grad{background:linear-gradient(92deg,var(--gold) 10%,var(--gold-soft) 45%,v
 .qa-a{margin-top:14px;padding:15px 17px;border-radius:12px;background:rgba(57,198,255,.06);border:1px solid rgba(57,198,255,.18)}
 .qa-a-tag{display:inline-flex;align-items:center;gap:7px;font-size:.7rem;font-weight:800;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:7px}
 .qa-a p{font-size:.9rem;color:var(--muted)}
+.qa-wait{margin-top:14px;padding:12px 15px;border-radius:11px;background:rgba(255,176,32,.08);border:1px solid rgba(255,176,32,.25);color:var(--amber);font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.qa-wait svg{flex:none}
 .qa-admin-box{margin-top:14px;display:flex;flex-direction:column;gap:10px}
 .qa-admin-box textarea{width:100%;min-height:86px;background:rgba(6,13,31,.75);border:1px solid var(--line-gold);border-radius:11px;padding:12px 14px;font-size:.9rem;resize:vertical}
 .qa-admin-box textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,201,60,.13)}
@@ -755,7 +757,7 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
     <div class="qa-layout">
       <div class="qa-form-card" data-reveal>
         <h3>Faça sua pergunta</h3>
-        <p>Perguntas respondidas pela equipe aparecem ao lado, publicadas para todos os visitantes.</p>
+        <p>Suas perguntas e as respostas da equipe aparecem ao lado para todos os visitantes.</p>
         <form id="qaForm" novalidate>
           <div class="field">
             <label for="qaName">Seu nome</label>
@@ -1089,6 +1091,7 @@ let qaTab = 'pending', editingId = null, confirmDel = null, delTimer = null;
 const saveQA = () => {};
 
 const icoCheck = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
+const icoClock = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>';
 function qaCard(q){
   const initial = esc((q.name||'?').trim().charAt(0).toUpperCase());
   let body = '';
@@ -1109,6 +1112,8 @@ function qaCard(q){
     }
   } else if(q.status==='answered'){
     body = '<div class="qa-a"><span class="qa-a-tag">'+icoCheck+' BR TEST+ respondeu</span><p>'+esc(q.answer)+'</p></div>';
+  } else {
+    body = '<div class="qa-wait">'+icoClock+' Aguardando resposta da equipe BR Test+…</div>';
   }
   return '<article class="qa-card '+q.status+'">'
     + '<div class="qa-top"><span class="qa-avatar">'+initial+'</span><div><strong>'+esc(q.name)+'</strong><time>'+fmtDate(q.createdAt)+'</time></div>'
@@ -1121,7 +1126,7 @@ function renderQA(){
   $('#qaAdminBadge').hidden = !isAdmin;
   $('#adminBtnLabel').textContent = isAdmin ? 'Sair do admin' : 'Área admin';
   $('#qaTabs').hidden = !isAdmin;
-  $('#qaListTitle').textContent = isAdmin ? 'Gerenciar perguntas' : 'Respondidas pela equipe';
+  $('#qaListTitle').textContent = isAdmin ? 'Gerenciar perguntas' : 'Perguntas e respostas';
   if(isAdmin){
     $('#qaTabs').innerHTML =
       '<button class="qtab'+(qaTab==='pending'?' active':'')+'" data-tab="pending">Pendentes<span class="n">'+pend+'</span></button>'
@@ -1130,8 +1135,14 @@ function renderQA(){
   }
   let list = isAdmin
     ? (qaTab==='all' ? qa.slice() : qa.filter(q=>q.status===qaTab))
-    : qa.filter(q=>q.status==='answered');
-  list.sort((a,b)=> (b.answeredAt||b.createdAt) - (a.answeredAt||a.createdAt));
+    : qa.slice();
+  list.sort((a,b)=>{
+    const pa = a.status==='pending' ? 1 : 0, pb = b.status==='pending' ? 1 : 0;
+    if(pa!==pb) return pb-pa;
+    const da = new Date(a.answeredAt||a.createdAt).getTime() || 0;
+    const db = new Date(b.answeredAt||b.createdAt).getTime() || 0;
+    return db-da;
+  });
   $('#qaList').innerHTML = list.length
     ? list.map(qaCard).join('')
     : '<div class="qa-empty">'+(isAdmin && qaTab==='pending' ? 'Nenhuma pergunta pendente. Tudo respondido! ✓' : 'Ainda não há perguntas aqui.')+'</div>';
