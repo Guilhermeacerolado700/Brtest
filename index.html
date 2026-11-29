@@ -757,7 +757,7 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
     <div class="qa-layout">
       <div class="qa-form-card" data-reveal>
         <h3>Faça sua pergunta</h3>
-        <p>Suas perguntas e as respostas da equipe aparecem ao lado para todos os visitantes.</p>
+        <p>Perguntas respondidas pela equipe aparecem ao lado, publicadas para todos os visitantes.</p>
         <form id="qaForm" novalidate>
           <div class="field">
             <label for="qaName">Seu nome</label>
@@ -1126,7 +1126,7 @@ function renderQA(){
   $('#qaAdminBadge').hidden = !isAdmin;
   $('#adminBtnLabel').textContent = isAdmin ? 'Sair do admin' : 'Área admin';
   $('#qaTabs').hidden = !isAdmin;
-  $('#qaListTitle').textContent = isAdmin ? 'Gerenciar perguntas' : 'Perguntas e respostas';
+  $('#qaListTitle').textContent = isAdmin ? 'Gerenciar perguntas' : 'Respondidas pela equipe';
   if(isAdmin){
     $('#qaTabs').innerHTML =
       '<button class="qtab'+(qaTab==='pending'?' active':'')+'" data-tab="pending">Pendentes<span class="n">'+pend+'</span></button>'
