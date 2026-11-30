@@ -880,7 +880,7 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
     <div class="sec-head" data-reveal>
       <span class="eyebrow">Nos avalie</span>
       <h2>Como foi sua <em>experiência?</em></h2>
-      <p class="sec-sub">Sua nota ajuda a equipe BR Test+ Tech a melhorar cada atendimento. Avaliações de 5 estrelas aparecem aqui para todos.</p>
+      <p class="sec-sub">Sua nota ajuda a equipe BR Test+ Tech a melhorar cada atendimento.</p>
     </div>
     <div class="rev-layout">
       <form id="revForm" class="rev-form" data-reveal novalidate>
@@ -909,7 +909,6 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
       </form>
       <div data-reveal style="--d:.1s">
         <div class="qa-list-head">
-          <h3 id="revListTitle">Avaliações 5 estrelas</h3>
           <span id="revAdminBadge" hidden>MODO ADMIN</span>
         </div>
         <div id="revList"></div>
@@ -1341,11 +1340,10 @@ function revCard(r){
 }
 function renderReviews(){
   $('#revAdminBadge').hidden = !isAdmin;
-  $('#revListTitle').textContent = isAdmin ? 'Todas as avaliações' : 'Avaliações 5 estrelas';
   const list = isAdmin ? reviews.slice() : reviews.filter(r=>r.rating===5);
   $('#revList').innerHTML = list.length
     ? list.map(revCard).join('')
-    : '<div class="qa-empty">'+(isAdmin ? 'Nenhuma avaliação recebida ainda.' : 'Ainda não há avaliações 5 estrelas.')+'</div>';
+    : '<div class="qa-empty">'+(isAdmin ? 'Nenhuma avaliação recebida ainda.' : 'Ainda não há avaliações.')+'</div>';
 }
 $$('#revStars .rev-star').forEach(b=>b.addEventListener('click', ()=>{
   revRating = Number(b.dataset.star);
