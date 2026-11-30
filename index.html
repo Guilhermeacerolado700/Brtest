@@ -9,7 +9,7 @@
 <meta name="description" content="BR Test+ Tech — troca de películas com 2 meses de garantia, capinhas, fones, carregadores, suportes veiculares e transferência de dados. Chame no WhatsApp!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* ============ RESET & TOKENS ============ */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -490,8 +490,12 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+/* ============ FLUIDEZA (sem repaints contínuos) ============ */
+.bg-aurora,.hero-grid-floor,.orbit,.device-bob,.scan,.hero-chip .pulse,.chip-float,.ticker-track{animation:none!important}
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero-glow,.brand .logo-mark,.screen .logo-mark,.p-art svg{filter:none!important}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -958,6 +962,7 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
 /* ================================================================
    BR TEST+ — aplicação completa (loja, promoções, Q&A + admin)
 ================================================================ */
+document.addEventListener('DOMContentLoaded', function(){
 (function(){
 'use strict';
 const $  = s => document.querySelector(s);
@@ -1303,12 +1308,17 @@ function toast(msg, type){
 
 /* ---------- nav / scroll / progresso ---------- */
 const nav = $('#nav'), prog = $('#progress'), toTop = $('#toTop');
+let scrollRaf = null;
 function onScroll(){
-  const y = window.scrollY;
-  nav.classList.toggle('scrolled', y > 10);
-  const h = document.documentElement.scrollHeight - window.innerHeight;
-  prog.style.width = (h > 0 ? (y/h)*100 : 0) + '%';
-  toTop.classList.toggle('show', y > 600);
+  if(scrollRaf) return;
+  scrollRaf = requestAnimationFrame(()=>{
+    scrollRaf = null;
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 10);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (y/h)*100 : 0) + '%';
+    toTop.classList.toggle('show', y > 600);
+  });
 }
 window.addEventListener('scroll', onScroll, {passive:true});
 onScroll();
@@ -1369,6 +1379,7 @@ renderChips();
 renderProducts();
 if(supabase) checkSession(); else renderQA();
 })();
+});
 </script>
 </body>
 </html>
