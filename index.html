@@ -1325,12 +1325,12 @@ const secObs = new IntersectionObserver(entries=>{
 
 /* ---------- reveals ---------- */
 if(window.matchMedia('(max-width:860px), (prefers-reduced-motion: reduce)').matches){
-  $('[data-reveal]').forEach(el=>el.classList.add('in'));
+  $$('[data-reveal]').forEach(el=>el.classList.add('in'));
 } else {
   const rObs = new IntersectionObserver(entries=>{
     entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); rObs.unobserve(en.target); } });
   },{threshold:.12});
-  $('[data-reveal]').forEach(el=>rObs.observe(el));
+  $$('[data-reveal]').forEach(el=>rObs.observe(el));
 }
 
 /* ---------- parallax do hero ---------- */
