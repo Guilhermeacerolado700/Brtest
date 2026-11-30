@@ -83,11 +83,9 @@ nav.scrolled{background:rgba(6,13,31,.82);backdrop-filter:blur(16px);-webkit-bac
 .nav-link:hover{color:var(--ink);background:rgba(159,176,208,.08)}
 .nav-link.active{color:var(--gold)}
 .nav-link.active::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--cyan))}
-.promo-link{position:relative}
-.nav-bell{position:absolute;top:-11px;left:50%;transform:translateX(-50%);display:block;color:var(--gold);pointer-events:none}
-.nav-bell svg{width:13px;height:13px;display:block}
-.nav-bell b{position:absolute;top:-5px;right:-8px;min-width:13px;height:13px;padding:0 2px;border-radius:8px;background:var(--red);color:#fff;font-size:8px;font-weight:800;line-height:13px;text-align:center;box-shadow:0 2px 6px rgba(255,84,112,.5)}
-.mm-link .nav-bell{position:static;transform:none;display:inline-flex;margin-right:10px;vertical-align:-2px}
+.nav-bell{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;color:var(--gold);vertical-align:-2px}
+.nav-bell svg{width:14px;height:14px}
+.nav-bell b{position:absolute;top:-6px;right:-7px;min-width:13px;height:13px;padding:0 2px;border-radius:7px;background:var(--red);color:#fff;font-size:8px;font-weight:800;line-height:13px;text-align:center;box-shadow:0 1px 4px rgba(255,84,112,.4)}
 .nav-cta{margin-left:6px}
 #menuBtn{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);align-items:center;justify-content:center;color:var(--ink)}
 #mobileMenu{position:fixed;inset:0;z-index:200;background:rgba(6,13,31,.97);backdrop-filter:blur(14px);
@@ -540,7 +538,7 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
       <a class="nav-link active" href="#inicio">Início</a>
       <a class="nav-link" href="#servicos">Serviços</a>
       <a class="nav-link" href="#produtos">Produtos</a>
-      <a class="nav-link promo-link" href="#promocoes">Promoções<span class="nav-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 8-2 8h16s-2-1-2-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>1</b></span></a>
+      <a class="nav-link" href="#promocoes"><span class="nav-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 8-2 8h16s-2-1-2-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>1</b></span>Promoções</a>
       <a class="nav-link" href="#perguntas">Perguntas</a>
       <a class="nav-link" href="#avaliar">Avaliar</a>
       <a class="nav-link" href="#contato">Contato</a>
