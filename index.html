@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#060D1F">
 <title>BR Test+ Tech • Películas, Capinhas & Acessórios</title>
 <meta name="description" content="BR Test+ Tech — troca de películas com 2 meses de garantia, capinhas, fones, carregadores, suportes veiculares e transferência de dados. Chame no WhatsApp!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +14,7 @@
 /* ============ RESET & TOKENS ============ */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
+  color-scheme:light;
   --navy-950:#060D1F; --navy-900:#0A1730; --navy-850:#0C1C3A; --navy-800:#0E2240;
   --navy-700:#14305C; --navy-600:#1C3F77; --navy-500:#27508F;
   --gold:#FFC93C; --gold-deep:#F5A300; --gold-soft:#FFE08A;
@@ -448,6 +451,13 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
   .ft-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:860px){
+  /* performance: sem animações pesadas e sem esconder conteúdo no scroll */
+  [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+  .bg-aurora,.hero-grid-floor,.orbit,.device-bob,.scan,.chip-float,.ticker-track,.qa-card,.p-card{animation:none!important}
+  .hero-glow,.brand .logo-mark,.screen .logo-mark,.p-art svg{filter:none!important}
+  .grain{display:none!important}
+  *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html{scroll-behavior:auto}
   .nav-links,.nav-cta{display:none}
   #menuBtn{display:flex}
   .deal-grid{grid-template-columns:1fr}
@@ -1314,10 +1324,14 @@ const secObs = new IntersectionObserver(entries=>{
 ['inicio','servicos','produtos','promocoes','perguntas','contato'].forEach(id=>{ const el=document.getElementById(id); if(el) secObs.observe(el); });
 
 /* ---------- reveals ---------- */
-const rObs = new IntersectionObserver(entries=>{
-  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); rObs.unobserve(en.target); } });
-},{threshold:.12});
-$$('[data-reveal]').forEach(el=>rObs.observe(el));
+if(window.matchMedia('(max-width:860px), (prefers-reduced-motion: reduce)').matches){
+  $('[data-reveal]').forEach(el=>el.classList.add('in'));
+} else {
+  const rObs = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); rObs.unobserve(en.target); } });
+  },{threshold:.12});
+  $('[data-reveal]').forEach(el=>rObs.observe(el));
+}
 
 /* ---------- parallax do hero ---------- */
 const hero = $('#inicio');
