@@ -83,7 +83,9 @@ nav.scrolled{background:rgba(6,13,31,.82);backdrop-filter:blur(16px);-webkit-bac
 .nav-link:hover{color:var(--ink);background:rgba(159,176,208,.08)}
 .nav-link.active{color:var(--gold)}
 .nav-link.active::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--cyan))}
-.nav-link .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:5px;vertical-align:2px;box-shadow:0 0 8px var(--gold)}
+.nav-bell{position:relative;display:inline-flex;align-items:center;margin-right:5px;color:var(--gold);vertical-align:-3px}
+.nav-bell svg{width:15px;height:15px}
+.nav-bell b{position:absolute;top:-7px;right:-8px;min-width:15px;height:15px;padding:0 3px;border-radius:9px;background:var(--red);color:#fff;font-size:9px;font-weight:800;line-height:15px;text-align:center;box-shadow:0 2px 6px rgba(255,84,112,.5)}
 .nav-cta{margin-left:6px}
 #menuBtn{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);align-items:center;justify-content:center;color:var(--ink)}
 #mobileMenu{position:fixed;inset:0;z-index:200;background:rgba(6,13,31,.97);backdrop-filter:blur(14px);
@@ -536,7 +538,7 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
       <a class="nav-link active" href="#inicio">Início</a>
       <a class="nav-link" href="#servicos">Serviços</a>
       <a class="nav-link" href="#produtos">Produtos</a>
-      <a class="nav-link" href="#promocoes">Promoções<span class="dot"></span></a>
+      <a class="nav-link" href="#promocoes"><span class="nav-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 8-2 8h16s-2-1-2-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>1</b></span>Promoções</a>
       <a class="nav-link" href="#perguntas">Perguntas</a>
       <a class="nav-link" href="#avaliar">Avaliar</a>
       <a class="nav-link" href="#contato">Contato</a>
@@ -563,7 +565,7 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
   <a class="mm-link" href="#inicio">Início <span>→</span></a>
   <a class="mm-link" href="#servicos">Serviços <span>→</span></a>
   <a class="mm-link" href="#produtos">Produtos <span>→</span></a>
-  <a class="mm-link" href="#promocoes">Promoções <span>→</span></a>
+  <a class="mm-link" href="#promocoes"><span class="nav-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 8-2 8h16s-2-1-2-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>1</b></span> Promoções <span>→</span></a>
   <a class="mm-link" href="#perguntas">Perguntas <span>→</span></a>
   <a class="mm-link" href="#avaliar">Avaliar <span>→</span></a>
   <a class="mm-link" href="#contato">Contato <span>→</span></a>
@@ -842,7 +844,7 @@ footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56p
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <span class="eyebrow">Fale com a gente</span>
-      <h2>Contato <em>direto, sem robô</em></h2>
+      <h2>Contato <em>direto</em></h2>
       <p class="sec-sub">Você fala com uma pessoa de verdade da BR Test+ Tech. Orçamento, dúvida ou pedido: tudo pelo WhatsApp.</p>
     </div>
     <div class="ct-grid">
