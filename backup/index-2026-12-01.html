@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#060D1F">
+<title>BR Test+ Tech • Películas, Capinhas & Acessórios</title>
+<meta name="description" content="BR Test+ Tech — troca de películas com 2 meses de garantia, capinhas, fones, carregadores, suportes veiculares e transferência de dados. Chame no WhatsApp!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* ============ RESET & TOKENS ============ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --navy-950:#060D1F; --navy-900:#0A1730; --navy-850:#0C1C3A; --navy-800:#0E2240;
+  --navy-700:#14305C; --navy-600:#1C3F77; --navy-500:#27508F;
+  --gold:#FFC93C; --gold-deep:#F5A300; --gold-soft:#FFE08A;
+  --cyan:#39C6FF; --blue:#2E7CF6; --violet:#7A5CFF;
+  --green:#2FD980; --wa:#25D366; --red:#FF5470; --amber:#FFB020;
+  --ink:#F4F7FF; --muted:#9FB0D0; --dim:#6E7FA3;
+  --line:rgba(159,176,208,.16); --line-gold:rgba(255,201,60,.35);
+  --surface:rgba(20,48,92,.28); --surface-2:rgba(14,34,64,.72);
+  --r-lg:22px; --r-md:16px; --r-sm:10px;
+  --font-d:'Space Grotesk',sans-serif; --font-b:'Inter',sans-serif;
+  --nav-h:74px;
+  --shadow:0 24px 60px -18px rgba(2,6,18,.8);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-b); background:var(--navy-950); color:var(--ink);
+  line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+body.lock{overflow:hidden}
+[hidden]{display:none!important}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:1rem;color:var(--ink)}
+::selection{background:var(--gold);color:var(--navy-900)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* scrollbar in brand language */
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--navy-900)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--gold-deep) 55%,var(--cyan));border-radius:8px;border:2px solid var(--navy-900)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gold-soft),var(--gold))}
+*{scrollbar-width:thin;scrollbar-color:var(--gold-deep) var(--navy-900)}
+
+/* ============ AMBIENT LAYERS ============ */
+.bg-aurora{position:fixed;inset:-25%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(42% 34% at 18% 12%, rgba(255,201,60,.10), transparent 70%),
+    radial-gradient(38% 30% at 86% 22%, rgba(57,198,255,.11), transparent 70%),
+    radial-gradient(46% 40% at 70% 88%, rgba(46,124,246,.12), transparent 70%),
+    radial-gradient(30% 26% at 8% 78%, rgba(122,92,255,.08), transparent 70%);
+  animation:aurora 26s ease-in-out infinite alternate;
+}
+@keyframes aurora{from{transform:translate(-2%,-1%) scale(1)}to{transform:translate(2%,2%) scale(1.06)}}
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
+main,footer,nav{position:relative;z-index:1}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{scroll-margin-top:calc(var(--nav-h) + 14px);position:relative}
+
+/* ============ NAV ============ */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:130;
+  background:linear-gradient(90deg,var(--gold),var(--cyan));box-shadow:0 0 12px rgba(255,201,60,.6)}
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:120;
+  display:flex;align-items:center;transition:background .35s,border-color .35s,box-shadow .35s;
+  border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(6,13,31,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom-color:var(--line);box-shadow:0 12px 40px -18px rgba(0,0,0,.7)}
+.nav-in{display:flex;align-items:center;gap:28px;width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--font-d);font-weight:700;font-size:1.14rem;letter-spacing:.2px}
+.brand .logo-mark{width:42px;height:42px;filter:drop-shadow(0 4px 14px rgba(255,201,60,.25))}
+.brand b{color:var(--gold)}
+.nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:nowrap;white-space:nowrap}
+.nav-link{position:relative;padding:9px 13px;font-size:.92rem;font-weight:600;color:var(--muted);border-radius:9px;transition:color .25s,background .25s;white-space:nowrap}
+.nav-link:hover{color:var(--ink);background:rgba(159,176,208,.08)}
+.nav-link.active{color:var(--gold)}
+.nav-link.active::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--cyan))}
+.nav-bell{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;color:var(--gold);vertical-align:-2px}
+.nav-bell svg{width:14px;height:14px}
+.nav-bell b{position:absolute;top:-6px;right:-7px;min-width:13px;height:13px;padding:0 2px;border-radius:7px;background:var(--red);color:#fff;font-size:8px;font-weight:800;line-height:13px;text-align:center;box-shadow:0 1px 4px rgba(255,84,112,.4)}
+.nav-cta{margin-left:6px}
+#menuBtn{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);align-items:center;justify-content:center;color:var(--ink)}
+#mobileMenu{position:fixed;inset:0;z-index:200;background:rgba(6,13,31,.97);backdrop-filter:blur(14px);
+  display:flex;flex-direction:column;padding:26px 28px;gap:6px;opacity:0;pointer-events:none;transition:opacity .3s}
+#mobileMenu.open{opacity:1;pointer-events:auto}
+#mobileMenu .mm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+#mobileMenu a.mm-link{font-family:var(--font-d);font-size:1.7rem;font-weight:700;padding:12px 4px;border-bottom:1px solid var(--line);color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+#mobileMenu a.mm-link span{color:var(--gold);font-size:1.1rem}
+#mmClose{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:.95rem;
+  padding:13px 22px;border-radius:13px;transition:transform .2s,box-shadow .25s,background .25s,color .25s,border-color .25s;
+  border:1px solid transparent;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{flex:none}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#221A02;box-shadow:0 10px 28px -10px rgba(245,163,0,.55)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(245,163,0,.7)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(159,176,208,.05)}
+.btn-ghost:hover{border-color:var(--line-gold);color:var(--gold);transform:translateY(-2px)}
+.btn-wa{background:linear-gradient(135deg,#2EE87A,var(--wa));color:#04220F;box-shadow:0 10px 28px -10px rgba(37,211,102,.55)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(37,211,102,.7)}
+.btn-ig{background:linear-gradient(135deg,#FEDA75,#FA7E1E 32%,#D62976 65%,#962FBF);color:#fff;line-height:1.6;box-shadow:0 10px 28px -10px rgba(214,41,118,.6)}
+.btn-ig:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(214,41,118,.75)}
+.btn-sm{padding:9px 15px;font-size:.85rem;border-radius:10px}
+.btn-danger{border-color:rgba(255,84,112,.4);color:var(--red)}
+.btn-danger:hover{background:rgba(255,84,112,.12)}
+.btn-danger.arm{background:var(--red);color:#2A040C;border-color:var(--red)}
+
+/* ============ SECTION HEADERS ============ */
+.sec-head{margin-bottom:44px;max-width:640px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-d);font-size:.78rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.eyebrow::before{content:"+";font-size:1.05rem;color:var(--cyan)}
+h2{font-family:var(--font-d);font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:700;line-height:1.15;letter-spacing:-.5px}
+h2 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-sub{color:var(--muted);margin-top:12px;font-size:1.02rem}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ============ HERO ============ */
+#inicio{min-height:100svh;display:flex;align-items:center;padding:calc(var(--nav-h) + 46px) 0 70px;overflow:hidden}
+.hero-grid-floor{position:absolute;left:-12%;right:-12%;bottom:-6%;height:56%;pointer-events:none;
+  background-image:linear-gradient(rgba(57,198,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(57,198,255,.14) 1px,transparent 1px);
+  background-size:46px 46px;transform:perspective(640px) rotateX(62deg) scale(1.5);transform-origin:bottom;
+  -webkit-mask-image:linear-gradient(to top,#000 20%,transparent 82%);mask-image:linear-gradient(to top,#000 20%,transparent 82%);
+  animation:floor 16s linear infinite}
+@keyframes floor{from{background-position:0 0,0 0}to{background-position:0 46px,0 0}}
+.hero-glow{position:absolute;width:560px;height:560px;border-radius:50%;pointer-events:none;filter:blur(10px);
+  background:radial-gradient(circle,rgba(255,201,60,.14),transparent 62%);top:6%;right:4%}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative}
+.hero-chip{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:99px;border:1px solid var(--line-gold);
+  background:rgba(255,201,60,.07);font-size:.8rem;font-weight:600;letter-spacing:.08em;color:var(--gold-soft);margin-bottom:22px}
+.hero-chip .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(47,217,128,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,217,128,0)}100%{box-shadow:0 0 0 0 rgba(47,217,128,0)}}
+h1{font-family:var(--font-d);font-size:clamp(2.35rem,5vw,4rem);font-weight:700;line-height:1.08;letter-spacing:-1.2px}
+h1 .grad{background:linear-gradient(92deg,var(--gold) 10%,var(--gold-soft) 45%,var(--cyan) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--muted);font-size:1.08rem;margin:20px 0 30px;max-width:520px}
+.hero-sub b{color:var(--ink)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:grid;grid-template-columns:repeat(4,auto);gap:26px;margin-top:44px;justify-content:start}
+.hstat b{display:block;font-family:var(--font-d);font-size:1.45rem;font-weight:700;color:var(--gold)}
+.hstat:nth-child(2) b{color:var(--cyan)}.hstat:nth-child(3) b{color:var(--green)}.hstat:nth-child(4) b{color:var(--ink)}
+.hstat span{font-size:.78rem;color:var(--dim);letter-spacing:.04em}
+
+.hero-visual{position:relative;display:flex;justify-content:center;min-height:560px}
+.orbit{position:absolute;top:50%;left:50%;width:480px;height:480px;margin:-240px 0 0 -240px;border-radius:50%;
+  border:1.5px dashed rgba(57,198,255,.28);animation:spin 46s linear infinite}
+.orbit::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold)}
+.orbit.o2{width:580px;height:580px;margin:-290px 0 0 -290px;border-color:rgba(255,201,60,.16);animation-duration:70s;animation-direction:reverse}
+.orbit.o2::before{background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.plx{transition:transform .25s ease-out;will-change:transform}
+.device-wrap{position:relative;z-index:2}
+.device-bob{animation:bob 7s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(-2deg)}}
+.device{width:252px;height:512px;border-radius:44px;padding:11px;position:relative;
+  background:linear-gradient(160deg,#22355F,#0B1530 70%);border:1px solid rgba(159,176,208,.3);
+  box-shadow:var(--shadow),0 0 90px -18px rgba(255,201,60,.35),inset 0 1px 0 rgba(255,255,255,.14)}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;
+  background:linear-gradient(165deg,#0E2240,#123A6E 45%,#0A4A66 75%,#0E2240);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.screen::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 46% at 50% 0%,rgba(57,198,255,.28),transparent 70%)}
+.notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:86px;height:22px;border-radius:12px;background:#050B19;z-index:3}
+.scan{position:absolute;left:0;right:0;height:90px;top:-90px;z-index:2;
+  background:linear-gradient(180deg,transparent,rgba(255,201,60,.34) 55%,rgba(255,224,138,.75) 82%,transparent);
+  filter:blur(1px);animation:scan 4.2s cubic-bezier(.45,0,.35,1) infinite}
+@keyframes scan{0%{top:-90px}62%{top:100%}100%{top:100%}}
+.screen .logo-mark{width:104px;height:104px;position:relative;z-index:2;filter:drop-shadow(0 8px 26px rgba(0,0,0,.5))}
+.screen-tag{position:relative;z-index:2;font-family:var(--font-d);font-weight:700;font-size:.82rem;letter-spacing:.16em;color:var(--gold-soft)}
+.screen-check{position:relative;z-index:2;display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:600;color:var(--green);
+  background:rgba(47,217,128,.12);border:1px solid rgba(47,217,128,.35);padding:6px 12px;border-radius:99px}
+.chip-float{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:15px;font-size:.83rem;font-weight:600;
+  background:rgba(12,28,58,.85);border:1px solid var(--line);backdrop-filter:blur(8px);box-shadow:var(--shadow);white-space:nowrap}
+.chip-float .ci{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.chip-float small{display:block;font-weight:500;color:var(--dim);font-size:.72rem}
+.cf1{position:absolute;top:70px;left:-14px;z-index:3;animation:bob2 6s ease-in-out infinite}
+.cf2{position:absolute;top:236px;right:-30px;z-index:3;animation:bob2 7.5s .8s ease-in-out infinite}
+.cf3{position:absolute;bottom:64px;left:-30px;z-index:3;animation:bob2 6.8s .4s ease-in-out infinite}
+@keyframes bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.ci.gold{background:rgba(255,201,60,.15);color:var(--gold)}
+.ci.cyan{background:rgba(57,198,255,.14);color:var(--cyan)}
+.ci.green{background:rgba(47,217,128,.14);color:var(--green)}
+
+/* ============ TICKER ============ */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(10,23,48,.6);overflow:hidden;padding:15px 0;position:relative;z-index:1}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tk{display:flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--font-d);font-weight:600;font-size:.86rem;letter-spacing:.2em;color:var(--muted);white-space:nowrap}
+.tk i{font-style:normal;color:var(--gold);font-size:1rem}
+
+/* ============ SERVICES ============ */
+#servicos{padding:104px 0 84px}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{position:relative;padding:28px 24px;border-radius:var(--r-lg);border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(170deg,var(--surface),rgba(10,23,48,.4));transition:transform .3s,border-color .3s,box-shadow .3s;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-6px);border-color:var(--line-gold);box-shadow:var(--shadow)}
+.svc::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--ac,var(--gold)),transparent);opacity:.9}
+.svc-ico{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  background:color-mix(in srgb,var(--ac,var(--gold)) 13%,transparent);color:var(--ac,var(--gold));border:1px solid color-mix(in srgb,var(--ac,var(--gold)) 32%,transparent)}
+.svc h3{font-family:var(--font-d);font-size:1.16rem;font-weight:700;margin-bottom:8px}
+.svc p{font-size:.9rem;color:var(--muted);flex:1}
+.svc-price{margin:16px 0 14px;font-size:.82rem;color:var(--dim)}
+.svc-price b{display:block;font-family:var(--font-d);font-size:1.25rem;color:var(--ink)}
+.svc-tag{position:absolute;top:16px;right:16px;font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:5px 9px;border-radius:7px;
+  background:rgba(47,217,128,.14);color:var(--green);border:1px solid rgba(47,217,128,.35)}
+.svc .btn{align-self:flex-start}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:var(--r-md);border:1px dashed var(--line);background:rgba(10,23,48,.35)}
+.step b{font-family:var(--font-d);font-size:1.5rem;color:var(--gold);line-height:1}
+.step h4{font-size:.95rem;font-weight:700;margin-bottom:3px}
+.step p{font-size:.82rem;color:var(--muted)}
+
+/* ============ WARRANTY ============ */
+#garantia{padding:26px 0 90px}
+.war{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line-gold);
+  background:linear-gradient(120deg,#12294E 0%,#0E2240 55%,#0A3A50 100%);
+  display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;padding:52px 56px}
+.war::before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(57,198,255,.22),transparent 65%)}
+.war::after{content:"+ + + + +";position:absolute;left:22px;bottom:10px;font-family:var(--font-d);font-size:1.4rem;letter-spacing:.6em;color:rgba(255,201,60,.14)}
+.war-num{font-family:var(--font-d);font-weight:700;font-size:clamp(4.6rem,9vw,7.6rem);line-height:.9;color:transparent;
+  -webkit-text-stroke:2.5px var(--gold);text-shadow:0 0 46px rgba(255,201,60,.3);position:relative}
+.war-num small{display:block;-webkit-text-stroke:0;color:var(--gold);font-size:1.05rem;letter-spacing:.34em;margin-top:12px;font-weight:700}
+.war-body{position:relative;z-index:1}
+.war-body h3{font-family:var(--font-d);font-size:clamp(1.4rem,2.6vw,2rem);font-weight:700;margin-bottom:12px}
+.war-body p{color:var(--muted);max-width:560px;margin-bottom:20px}
+.war-checks{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.wcheck{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;padding:8px 14px;border-radius:99px;
+  background:rgba(47,217,128,.1);border:1px solid rgba(47,217,128,.3);color:#B9F4D6}
+
+/* ============ PRODUCTS ============ */
+#produtos{padding:96px 0}
+#produtos::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 40% at 88% 8%,rgba(46,124,246,.09),transparent 70%)}
+.p-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:30px}
+.p-chips{display:flex;gap:8px;flex-wrap:wrap}
+.pchip{padding:9px 17px;border-radius:99px;border:1px solid var(--line);font-size:.85rem;font-weight:600;color:var(--muted);transition:all .25s}
+.pchip:hover{color:var(--ink);border-color:var(--line-gold)}
+.pchip.active{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#221A02;border-color:transparent;box-shadow:0 6px 18px -6px rgba(245,163,0,.5)}
+.p-tools{display:flex;gap:10px;margin-left:auto;align-items:center}
+.p-search{position:relative}
+.p-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--dim)}
+.p-search input{background:rgba(10,23,48,.7);border:1px solid var(--line);border-radius:11px;padding:10px 14px 10px 38px;width:200px;font-size:.88rem;transition:border-color .25s}
+.p-search input:focus{outline:none;border-color:var(--line-gold)}
+.p-search input::placeholder{color:var(--dim)}
+#pSort{background:rgba(10,23,48,.7);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:.88rem;color:var(--muted)}
+#pSort option{background:var(--navy-900)}
+#pCount{font-size:.82rem;color:var(--dim);width:100%}
+.p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.p-card{position:relative;border-radius:var(--r-lg);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;
+  background:linear-gradient(175deg,rgba(20,48,92,.34),rgba(8,17,36,.7));transition:transform .3s,border-color .3s,box-shadow .3s;animation:cardIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.p-card:hover{transform:translateY(-6px);border-color:var(--line-gold);box-shadow:var(--shadow)}
+.p-art{height:158px;display:flex;align-items:center;justify-content:center;position:relative;
+  background:radial-gradient(60% 70% at 50% 42%,rgba(57,198,255,.12),transparent 75%),linear-gradient(180deg,rgba(14,34,64,.5),transparent)}
+.p-art svg{width:118px;height:118px;filter:drop-shadow(0 12px 22px rgba(2,6,18,.6));transition:transform .35s}
+.p-card:hover .p-art svg{transform:scale(1.08) rotate(-2deg)}
+.p-badge{position:absolute;top:13px;left:13px;z-index:2;font-size:.66rem;font-weight:800;letter-spacing:.07em;padding:5px 10px;border-radius:7px;text-transform:uppercase}
+.p-badge.promo{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#221A02}
+.p-badge.new{background:rgba(57,198,255,.16);color:var(--cyan);border:1px solid rgba(57,198,255,.4)}
+.p-badge.hot{background:rgba(255,176,32,.15);color:var(--amber);border:1px solid rgba(255,176,32,.4)}
+.p-badge.war{background:rgba(47,217,128,.14);color:var(--green);border:1px solid rgba(47,217,128,.38)}
+.p-body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.p-cat{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+.p-body h3{font-size:1rem;font-weight:700;line-height:1.35}
+.p-desc{font-size:.8rem;color:var(--dim);margin:5px 0 14px;flex:1}
+.p-price{display:flex;align-items:baseline;gap:9px;margin-bottom:14px;flex-wrap:wrap}
+.p-price s{color:var(--dim);font-size:.82rem}
+.p-price strong{font-family:var(--font-d);font-size:1.32rem;color:var(--gold)}
+.p-price .off{font-size:.7rem;font-weight:800;color:var(--green);background:rgba(47,217,128,.12);padding:3px 7px;border-radius:6px}
+.p-buy{width:100%}
+.p-empty{grid-column:1/-1;text-align:center;padding:70px 20px;border:1px dashed var(--line);border-radius:var(--r-lg);color:var(--muted)}
+.p-empty b{display:block;font-family:var(--font-d);font-size:1.2rem;color:var(--ink);margin-bottom:8px}
+.p-empty button{margin-top:16px}
+
+/* ============ PROMOS ============ */
+#promocoes{padding:96px 0}
+.promo-shell{position:relative;border-radius:30px;overflow:hidden;padding:56px 52px;border:1px solid rgba(255,201,60,.3);
+  background:linear-gradient(135deg,#1C1607 0%,#14203C 45%,#0E2240 100%)}
+.promo-shell::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M32 22h8v10h10v8H40v10h-8V40H22v-8h10z' fill='%23FFC93C' fill-opacity='0.05'/%3E%3C/svg%3E")}
+.promo-shell::after{content:"";position:absolute;left:-100px;bottom:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,60,.2),transparent 65%);pointer-events:none}
+.promo-top{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-end;justify-content:space-between;margin-bottom:38px;position:relative;z-index:1}
+.promo-top h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.count-label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);font-weight:700;margin-bottom:10px}
+.countdown{display:flex;gap:10px}
+.cd{min-width:72px;text-align:center;padding:12px 10px;border-radius:14px;background:rgba(6,13,31,.72);border:1px solid var(--line-gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.cd b{display:block;font-family:var(--font-d);font-size:1.7rem;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
+.cd span{font-size:.64rem;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.deal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative;z-index:1}
+.deal{position:relative;border-radius:var(--r-lg);padding:26px 24px;border:1px solid var(--line);overflow:hidden;
+  background:rgba(6,13,31,.66);backdrop-filter:blur(6px);transition:transform .3s,border-color .3s;display:flex;flex-direction:column}
+.deal:hover{transform:translateY(-6px);border-color:var(--gold)}
+.deal-off{position:absolute;top:0;right:0;background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#221A02;
+  font-family:var(--font-d);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:0 0 0 16px}
+.deal-ico{width:48px;height:48px;border-radius:13px;background:rgba(255,201,60,.13);border:1px solid var(--line-gold);color:var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.deal h3{font-family:var(--font-d);font-size:1.14rem;font-weight:700;margin-bottom:6px}
+.deal p{font-size:.85rem;color:var(--muted);flex:1}
+.deal-price{margin:16px 0;display:flex;align-items:baseline;gap:10px}
+.deal-price s{color:var(--dim);font-size:.88rem}
+.deal-price strong{font-family:var(--font-d);font-size:1.7rem;color:var(--gold)}
+.promo-note{margin-top:26px;font-size:.8rem;color:var(--dim);position:relative;z-index:1}
+
+/* ============ Q&A ============ */
+#perguntas{padding:96px 0}
+#perguntas::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(46% 36% at 6% 20%,rgba(57,198,255,.08),transparent 70%)}
+.qa-head{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.qa-head .sec-head{margin-bottom:0;flex:1;min-width:260px}
+.qa-admin-ctrl{display:flex;gap:10px;align-items:center;margin-top:6px}
+#qaAdminBadge{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:.12em;color:#221A02;
+  background:linear-gradient(135deg,var(--gold),var(--gold-deep));padding:7px 12px;border-radius:8px}
+.qa-layout{display:grid;grid-template-columns:380px 1fr;gap:26px;margin-top:40px;align-items:start}
+.qa-form-card{position:sticky;top:calc(var(--nav-h) + 20px);border-radius:var(--r-lg);border:1px solid var(--line);padding:28px;
+  background:linear-gradient(170deg,var(--surface),rgba(8,17,36,.7))}
+.qa-form-card h3{font-family:var(--font-d);font-size:1.2rem;font-weight:700;margin-bottom:6px}
+.qa-form-card>p{font-size:.85rem;color:var(--muted);margin-bottom:20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:7px;text-transform:uppercase}
+.field input,.field textarea{width:100%;background:rgba(6,13,31,.7);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.93rem;transition:border-color .25s,box-shadow .25s;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,201,60,.14)}
+.field input::placeholder,.field textarea::placeholder{color:var(--dim)}
+#qaNote{display:flex;gap:9px;align-items:flex-start;font-size:.82rem;color:#B9F4D6;background:rgba(47,217,128,.1);border:1px solid rgba(47,217,128,.3);border-radius:11px;padding:12px 14px;margin-top:14px}
+.qa-list-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.qa-list-head h3{font-family:var(--font-d);font-size:1.05rem;font-weight:700;color:var(--muted)}
+#qaTabs{display:flex;gap:8px;flex-wrap:wrap}
+.qtab{padding:8px 15px;border-radius:99px;border:1px solid var(--line);font-size:.82rem;font-weight:700;color:var(--muted);transition:all .25s}
+.qtab.active{background:rgba(57,198,255,.14);border-color:rgba(57,198,255,.5);color:var(--cyan)}
+.qtab .n{display:inline-block;min-width:20px;text-align:center;background:rgba(159,176,208,.14);border-radius:6px;padding:1px 6px;margin-left:6px;font-size:.72rem}
+.qtab.active .n{background:rgba(57,198,255,.2)}
+#qaList{display:flex;flex-direction:column;gap:14px}
+.qa-card{border-radius:var(--r-md);border:1px solid var(--line);padding:22px;background:rgba(10,23,48,.55);animation:cardIn .45s both;transition:border-color .25s}
+.qa-card:hover{border-color:rgba(159,176,208,.3)}
+.qa-card.pending{border-left:3px solid var(--amber)}
+.qa-card.answered{border-left:3px solid var(--green)}
+.qa-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.qa-avatar{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-d);font-weight:700;font-size:.95rem;color:var(--navy-900);background:linear-gradient(135deg,var(--cyan),var(--blue))}
+.qa-top strong{font-size:.92rem;display:block;line-height:1.3}
+.qa-top time{font-size:.72rem;color:var(--dim)}
+.qa-status{margin-left:auto;font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:7px;text-transform:uppercase}
+.qa-status.pending{background:rgba(255,176,32,.13);color:var(--amber);border:1px solid rgba(255,176,32,.35)}
+.qa-status.answered{background:rgba(47,217,128,.12);color:var(--green);border:1px solid rgba(47,217,128,.32)}
+.qa-q{font-size:.96rem;font-weight:600;line-height:1.5}
+.qa-a{margin-top:14px;padding:15px 17px;border-radius:12px;background:rgba(57,198,255,.06);border:1px solid rgba(57,198,255,.18)}
+.qa-a-tag{display:inline-flex;align-items:center;gap:7px;font-size:.7rem;font-weight:800;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:7px}
+.qa-a p{font-size:.9rem;color:var(--muted)}
+.qa-wait{margin-top:14px;padding:12px 15px;border-radius:11px;background:rgba(255,176,32,.08);border:1px solid rgba(255,176,32,.25);color:var(--amber);font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.qa-wait svg{flex:none}
+/* ============ REVIEWS ============ */
+#avaliar{padding:20px 0 100px}
+.rev-layout{display:grid;grid-template-columns:380px 1fr;gap:26px;margin-top:40px;align-items:start}
+.rev-form{border-radius:var(--r-lg);border:1px solid var(--line);padding:28px;background:linear-gradient(170deg,var(--surface),rgba(8,17,36,.7))}
+.rev-form h3{font-family:var(--font-d);font-size:1.2rem;font-weight:700;margin-bottom:6px}
+.rev-form>p{font-size:.85rem;color:var(--muted);margin-bottom:20px}
+.rev-stars{display:flex;gap:6px;flex-wrap:wrap}
+.rev-star{font-size:2rem;line-height:1;color:var(--dim);transition:color .2s,transform .2s}
+.rev-star:hover{transform:translateY(-3px)}
+.rev-star.on{color:var(--gold);text-shadow:0 0 14px rgba(255,201,60,.45)}
+.rev-card{border-radius:var(--r-md);border:1px solid var(--line);padding:20px;background:rgba(10,23,48,.55);margin-bottom:14px;animation:cardIn .4s both}
+.rev-card.low{border-left:3px solid var(--amber)}
+.rev-card.five{border-left:3px solid var(--green)}
+.rev-stars-small{color:var(--gold);letter-spacing:3px;font-size:1rem;line-height:1}
+.rev-card.low .rev-stars-small{color:var(--amber)}
+.rev-card p{font-size:.9rem;color:var(--muted);margin:10px 0}
+.rev-meta{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.rev-meta strong{font-size:.9rem}
+.rev-meta time{font-size:.72rem;color:var(--dim)}
+.rev-note{display:flex;gap:9px;align-items:flex-start;font-size:.82rem;color:#B9F4D6;background:rgba(47,217,128,.1);border:1px solid rgba(47,217,128,.3);border-radius:11px;padding:12px 14px;margin-top:14px}
+#revAdminBadge{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:.12em;color:#221A02;background:linear-gradient(135deg,var(--gold),var(--gold-deep));padding:7px 12px;border-radius:8px;margin-left:auto}
+.qa-admin-box{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.qa-admin-box textarea{width:100%;min-height:86px;background:rgba(6,13,31,.75);border:1px solid var(--line-gold);border-radius:11px;padding:12px 14px;font-size:.9rem;resize:vertical}
+.qa-admin-box textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,201,60,.13)}
+.qa-actions{display:flex;gap:9px;flex-wrap:wrap}
+.qa-empty{padding:44px;text-align:center;color:var(--dim);border:1px dashed var(--line);border-radius:var(--r-md);font-size:.9rem}
+
+/* ============ CONTACT ============ */
+#contato{padding:96px 0 110px}
+.ct-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.ct-card{border-radius:var(--r-lg);border:1px solid var(--line);padding:30px 28px;background:linear-gradient(170deg,var(--surface),rgba(8,17,36,.7));transition:transform .3s,border-color .3s}
+.ct-card:hover{transform:translateY(-5px)}
+.ct-card.main{border-color:rgba(37,211,102,.4);background:linear-gradient(150deg,rgba(37,211,102,.12),rgba(8,17,36,.8) 60%);position:relative;overflow:hidden}
+.ct-card.main::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(37,211,102,.25),transparent 65%)}
+.ct-ico{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.ct-card.main .ct-ico{background:rgba(37,211,102,.16);color:var(--wa);border:1px solid rgba(37,211,102,.4)}
+.ct-card:not(.main) .ct-ico{background:rgba(255,201,60,.12);color:var(--gold);border:1px solid var(--line-gold)}
+.ct-card h3{font-family:var(--font-d);font-size:1.14rem;font-weight:700;margin-bottom:8px}
+.ct-card p{font-size:.88rem;color:var(--muted)}
+.ct-num{font-family:var(--font-d);font-size:1.55rem;font-weight:700;color:var(--ink);margin:10px 0 18px;letter-spacing:.5px}
+.ct-hours{list-style:none;margin-top:6px}
+.ct-hours li{display:flex;justify-content:space-between;font-size:.88rem;padding:9px 0;border-bottom:1px dashed var(--line)}
+.ct-hours li:last-child{border:none}
+.ct-hours span{color:var(--muted)}.ct-hours b{color:var(--gold);font-weight:600}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line);background:rgba(6,13,31,.85);padding:56px 0 30px;position:relative;z-index:1}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;margin-bottom:40px}
+.ft-brand p{font-size:.86rem;color:var(--muted);margin-top:14px;max-width:280px}
+.ft-col h4{font-family:var(--font-d);font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:9px}
+.ft-col a,.ft-col button{font-size:.88rem;color:var(--muted);transition:color .2s;padding:0;text-align:left}
+.ft-col a:hover,.ft-col button:hover{color:var(--gold)}
+.ft-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--dim)}
+.ft-bottom b{color:var(--gold)}
+
+/* ============ FLOATING ============ */
+#toTop{position:fixed;right:30px;bottom:30px;z-index:110;width:44px;height:44px;border-radius:13px;border:1px solid var(--line-gold);
+  background:rgba(12,28,58,.9);color:var(--gold);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{background:var(--gold);color:var(--navy-900)}
+
+/* ============ MODAL ============ */
+.modal{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;padding:22px;
+  background:rgba(3,7,17,.78);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-card{width:100%;max-width:420px;border-radius:22px;border:1px solid var(--line-gold);padding:34px 30px;position:relative;
+  background:linear-gradient(165deg,#12294E,#0A1730);box-shadow:var(--shadow);transform:translateY(18px) scale(.97);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.modal.open .modal-card{transform:none}
+.modal-card.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.modal-x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.modal-x:hover{color:var(--red);border-color:rgba(255,84,112,.4)}
+.modal-ico{width:54px;height:54px;border-radius:15px;background:rgba(255,201,60,.13);border:1px solid var(--line-gold);color:var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.modal-card h3{font-family:var(--font-d);font-size:1.3rem;font-weight:700;margin-bottom:6px}
+.modal-card>p{font-size:.86rem;color:var(--muted);margin-bottom:20px}
+#adminErr{display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--red);margin-top:12px}
+.modal-hint{margin-top:16px;font-size:.74rem;color:var(--dim);border-top:1px dashed var(--line);padding-top:14px}
+.modal-hint code{color:var(--gold);background:rgba(255,201,60,.1);padding:2px 7px;border-radius:6px;font-size:.78rem}
+.ig-card{max-width:460px}
+.ig-links{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.ig-links a{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+  background:rgba(10,23,48,.66);font-size:.9rem;font-weight:700;transition:border-color .25s,transform .25s,background .25s}
+.ig-links a:hover{border-color:var(--line-gold);background:rgba(255,201,60,.06);transform:translateX(3px)}
+.ig-links a svg{flex:none;color:var(--gold)}
+.ig-links a small{display:block;font-size:.72rem;font-weight:500;color:var(--dim);margin-top:2px}
+.ig-links a .ig-arrow{margin-left:auto;color:var(--dim);font-size:1rem}
+
+/* ============ TOASTS ============ */
+#toasts{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;width:min(92vw,460px)}
+.toast{display:flex;gap:11px;align-items:center;width:100%;padding:14px 18px;border-radius:14px;font-size:.88rem;font-weight:600;
+  background:rgba(10,23,48,.95);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:var(--shadow);
+  opacity:0;transform:translateY(14px);transition:all .35s cubic-bezier(.2,.7,.2,1)}
+.toast.on{opacity:1;transform:none}
+.toast.success{border-color:rgba(47,217,128,.45)}.toast.success .t-ico{color:var(--green)}
+.toast.info{border-color:rgba(57,198,255,.45)}.toast.info .t-ico{color:var(--cyan)}
+.toast.error{border-color:rgba(255,84,112,.5)}.toast.error .t-ico{color:var(--red)}
+.t-ico{display:flex;flex:none}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1024px){
+  .nav-in{gap:8px;padding:0 16px}
+  .nav-links{gap:0}
+  .nav-link{padding:8px 7px;font-size:.8rem}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .p-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-in{grid-template-columns:1fr;gap:60px}
+  .hero-visual{min-height:540px}
+  .hero-stats{justify-content:start}
+  .qa-layout{grid-template-columns:1fr}
+  .rev-layout{grid-template-columns:1fr}
+  .qa-form-card{position:static}
+  .ct-grid{grid-template-columns:1fr 1fr}
+  .ct-card.main{grid-column:1/-1}
+  .ft-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  /* performance: sem animações pesadas e sem esconder conteúdo no scroll */
+  [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+  .bg-aurora,.hero-grid-floor,.orbit,.device-bob,.scan,.chip-float,.ticker-track,.qa-card,.p-card{animation:none!important}
+  .hero-glow,.brand .logo-mark,.screen .logo-mark,.p-art svg{filter:none!important}
+  .grain{display:none!important}
+  *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html{scroll-behavior:auto}
+  .nav-links,.nav-cta{display:none}
+  #menuBtn{display:flex}
+  .deal-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .war{grid-template-columns:1fr;padding:40px 30px;gap:26px}
+  .promo-shell{padding:40px 26px}
+  .p-grid{grid-template-columns:repeat(2,1fr)}
+  .p-tools{margin-left:0;width:100%}
+  .p-search{flex:1}.p-search input{width:100%}
+}
+@media (max-width:560px){
+  .svc-grid{grid-template-columns:1fr}
+  .p-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .p-art{height:126px}.p-art svg{width:92px;height:92px}
+  .p-body{padding:14px}
+  .p-price strong{font-size:1.1rem}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:18px}
+  .cf1{left:-6px;top:34px}.cf2{right:-8px}.cf3{left:-6px}
+  .device{width:216px;height:444px}
+  .orbit{width:340px;height:340px;margin:-170px 0 0 -170px}
+  .orbit.o2{width:420px;height:420px;margin:-210px 0 0 -210px}
+  .hero-visual{min-height:480px}
+  .ct-grid{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr}
+  .cd{min-width:60px}.cd b{font-size:1.35rem}
+  .countdown{gap:7px}
+  #toTop{right:21px;bottom:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+/* ============ FLUIDEZA (sem repaints contínuos) ============ */
+.bg-aurora,.hero-grid-floor,.orbit,.device-bob,.scan,.hero-chip .pulse,.chip-float,.ticker-track{animation:none!important}
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero-glow,.brand .logo-mark,.screen .logo-mark,.p-art svg{filter:none!important}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<nav id="nav" aria-label="Navegação principal">
+  <div class="nav-in">
+    <a class="brand" href="#inicio" aria-label="BR Test+ Tech — início">
+      <span class="logo-mark" data-logo></span>
+      <span>BR&nbsp;TEST<b>+ TECH</b></span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link active" href="#inicio">Início</a>
+      <a class="nav-link" href="#servicos">Serviços</a>
+      <a class="nav-link" href="#produtos">Produtos</a>
+      <a class="nav-link" href="#promocoes"><span class="nav-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 8-2 8h16s-2-1-2-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>1</b></span>Promoções</a>
+      <a class="nav-link" href="#perguntas">Perguntas</a>
+      <a class="nav-link" href="#contato">Contato</a>
+      <a class="nav-link" href="#avaliar">Avaliar</a>
+    </div>
+    <a class="btn btn-wa btn-sm nav-cta" data-wa="Olá! Vim pelo site da BR Test+ Tech e gostaria de atendimento." target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15L2 22l5.2-1.36A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.86l-.3-.18-2.6.68.7-2.53-.2-.32A8 8 0 0 1 12 4Zm-3 3.5c-.2 0-.5.07-.7.35-.24.28-.9.9-.9 2.1s.94 2.4 1.07 2.57c.13.17 1.85 2.9 4.6 3.95 2.28.87 2.74.7 3.24.65.5-.05 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.24-.18-.5-.31s-1.6-.79-1.85-.88c-.25-.09-.43-.13-.6.14-.18.27-.7.88-.85 1.06-.16.18-.31.2-.58.07a7.3 7.3 0 0 1-2.15-1.33 8 8 0 0 1-1.49-1.85c-.15-.27-.02-.41.12-.55.12-.12.27-.31.4-.47.14-.16.18-.27.28-.45.09-.18.05-.34-.02-.48-.07-.13-.6-1.45-.83-1.98-.2-.48-.4-.42-.6-.42Z"/></svg>
+      WhatsApp
+    </a>
+    <button id="igBtn" class="btn btn-ig btn-sm nav-cta" aria-label="Abrir Instagram da BR Test+ Tech" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      Instagram
+    </button>
+    <button id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div id="mobileMenu" aria-hidden="true">
+  <div class="mm-top">
+    <a class="brand" href="#inicio"><span class="logo-mark" data-logo style="width:40px;height:40px"></span><span>BR&nbsp;TEST<b>+ TECH</b></span></a>
+    <button id="mmClose" aria-label="Fechar menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <a class="mm-link" href="#inicio">Início <span>→</span></a>
+  <a class="mm-link" href="#servicos">Serviços <span>→</span></a>
+  <a class="mm-link" href="#produtos">Produtos <span>→</span></a>
+  <a class="mm-link" href="#promocoes"><span class="nav-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 8-2 8h16s-2-1-2-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>1</b></span> Promoções <span>→</span></a>
+  <a class="mm-link" href="#perguntas">Perguntas <span>→</span></a>
+  <a class="mm-link" href="#contato">Contato <span>→</span></a>
+  <a class="mm-link" href="#avaliar">Avaliar <span>→</span></a>
+  <a class="btn btn-wa" style="margin-top:22px" data-wa="Olá! Vim pelo site da BR Test+ Tech e gostaria de atendimento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section id="inicio">
+  <div class="hero-grid-floor" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="hero-chip" data-reveal><span class="pulse"></span> ATENDIMENTO HOJE • CAMPO GRANDE / DOURADOS / SIDROLÂNDIA / NAVIRAÍ – MS</span>
+      <h1 data-reveal style="--d:.08s">Tecnologia de ponta para <span class="grad">proteger</span> o seu dia a dia.</h1>
+      <p class="hero-sub" data-reveal style="--d:.16s">Películas com <b>2 meses de garantia</b>, capinhas, acessórios testados e transferência de dados segura. Na <b>BR Test+ Tech</b>, tudo passa por teste antes de chegar até você.</p>
+      <div class="hero-ctas" data-reveal style="--d:.24s">
+        <a class="btn btn-wa" data-wa="Olá! Vim pelo site da BR Test+ Tech e quero um orçamento." target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15L2 22l5.2-1.36A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.86l-.3-.18-2.6.68.7-2.53-.2-.32A8 8 0 0 1 12 4Zm-3 3.5c-.2 0-.5.07-.7.35-.24.28-.9.9-.9 2.1s.94 2.4 1.07 2.57c.13.17 1.85 2.9 4.6 3.95 2.28.87 2.74.7 3.24.65.5-.05 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.24-.18-.5-.31s-1.6-.79-1.85-.88c-.25-.09-.43-.13-.6.14-.18.27-.7.88-.85 1.06-.16.18-.31.2-.58.07a7.3 7.3 0 0 1-2.15-1.33 8 8 0 0 1-1.49-1.85c-.15-.27-.02-.41.12-.55.12-.12.27-.31.4-.47.14-.16.18-.27.28-.45.09-.18.05-.34-.02-.48-.07-.13-.6-1.45-.83-1.98-.2-.48-.4-.42-.6-.42Z"/></svg>
+          Chamar no WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#promocoes">Ver promoções da semana
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats" data-reveal style="--d:.32s">
+        <div class="hstat"><b>+3.200</b><span>películas aplicadas</span></div>
+        <div class="hstat"><b>4,9★</b><span>avaliação dos clientes</span></div>
+        <div class="hstat"><b>15 min</b><span>aplicação expressa</span></div>
+        <div class="hstat"><b>2 meses</b><span>de garantia real</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbit"></div>
+      <div class="orbit o2"></div>
+      <div class="plx device-wrap" data-depth="10">
+        <div class="device-bob">
+          <div class="device">
+            <div class="screen">
+              <div class="notch"></div>
+              <div class="scan"></div>
+              <span class="logo-mark" data-logo></span>
+              <span class="screen-tag">BR TEST+</span>
+              <span class="screen-check">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
+                Película 3D aplicada
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="plx cf1" data-depth="26"><div class="chip-float">
+        <span class="ci gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+        <span>Garantia de 2 meses<small>em todas as películas</small></span>
+      </div></div>
+      <div class="plx cf2" data-depth="34"><div class="chip-float">
+        <span class="ci cyan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+        <span>Aplicação sem bolhas<small>limpeza + teste de toque</small></span>
+      </div></div>
+      <div class="plx cf3" data-depth="22"><div class="chip-float">
+        <span class="ci green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span>
+        <span>Pronto em 15 minutos<small>enquanto você espera</small></span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">O que fazemos</span>
+      <h2>Serviços rápidos, <em>testados e garantidos</em></h2>
+      <p class="sec-sub">Do básico bem feito ao detalhe que ninguém faz: cada serviço da BR Test+ Tech termina com teste na sua frente.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc" style="--ac:var(--gold)" data-reveal>
+        <span class="svc-tag">2 MESES GARANTIA</span>
+        <span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9.5 5.5h5"/><path d="M12 9l4 1.5v2.6c0 2.4-1.7 4.1-4 5.4-2.3-1.3-4-3-4-5.4v-2.6z"/></svg></span>
+        <h3>Troca de películas</h3>
+        <p>Vidro 3D, temperada e hidrogel recortada na hora para mais de 300 modelos. Aplicação profissional, sem bolhas — com 2 meses de garantia.</p>
+        <div class="svc-price">a partir de <b>R$ 25,00</b></div>
+        <a class="btn btn-ghost btn-sm" data-wa="Olá! Quero trocar a película do meu celular. Modelo:" target="_blank" rel="noopener">Agendar aplicação →</a>
+      </article>
+      <article class="svc" style="--ac:var(--cyan);--d:.08s" data-reveal>
+        <span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2.5" width="13" height="19" rx="3.5"/><rect x="8.5" y="5.5" width="4.5" height="5.5" rx="1.5"/><circle cx="10.7" cy="8.2" r="1"/><path d="M9 17.5h6"/></svg></span>
+        <h3>Capinhas</h3>
+        <p>Anti-impacto, transparentes, carteira e premium. Ajuste perfeito para o seu modelo, com teste de encaixe e botões na hora.</p>
+        <div class="svc-price">a partir de <b>R$ 29,90</b></div>
+        <a class="btn btn-ghost btn-sm" data-wa="Olá! Quero ver capinhas para o meu celular. Modelo:" target="_blank" rel="noopener">Ver modelos →</a>
+      </article>
+      <article class="svc" style="--ac:var(--green);--d:.16s" data-reveal>
+        <span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="7" height="12" rx="2"/><rect x="14.5" y="6" width="7" height="12" rx="2"/><path d="M10.5 9.5h3m0 0l-1.6-1.6M13.5 9.5l-1.6 1.6"/><path d="M13.5 14.5h-3m0 0l1.6-1.6M10.5 14.5l1.6 1.6"/></svg></span>
+        <h3>Transferência de dados</h3>
+        <p>Fotos, contatos, aplicativos e WhatsApp do aparelho antigo para o novo, com backup verificado. Seus dados não saem da loja.</p>
+        <div class="svc-price">a partir de <b>R$ 40,00</b></div>
+        <a class="btn btn-ghost btn-sm" data-wa="Olá! Preciso transferir meus dados para um celular novo." target="_blank" rel="noopener">Fazer transferência →</a>
+      </article>
+      <article class="svc" style="--ac:var(--violet);--d:.24s" data-reveal>
+        <span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V4m6 3V4"/><rect x="7" y="7" width="10" height="7" rx="2"/><path d="M12 14v3a3 3 0 0 0 3 3h1"/><circle cx="18.5" cy="20" r="1.6"/></svg></span>
+        <h3>Acessórios & venda</h3>
+        <p>Fones, carregadores turbo, cabos, power banks e suportes veiculares. Tudo testado na bancada antes de você levar.</p>
+        <div class="svc-price">a partir de <b>R$ 19,90</b></div>
+        <a class="btn btn-ghost btn-sm" href="#produtos">Ver produtos →</a>
+      </article>
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal><b>01</b><div><h4>Chama no WhatsApp</h4><p>Conta o modelo do aparelho e o que você precisa. Respondemos rapidinho.</p></div></div>
+      <div class="step" data-reveal style="--d:.1s"><b>02</b><div><h4>Traz ou combina a entrega</h4><p>Atendimento na loja em minutos, ou combinamos a entrega dos acessórios.</p></div></div>
+      <div class="step" data-reveal style="--d:.2s"><b>03</b><div><h4>Sai protegido e testado</h4><p>Teste de toque, encaixe e carga na sua frente. Garantia de 2 meses nas películas.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WARRANTY ================= -->
+<section id="garantia">
+  <div class="wrap">
+    <div class="war" data-reveal>
+      <div class="war-num">02<small>MESES</small></div>
+      <div class="war-body">
+        <h3>Garantia real em todas as películas</h3>
+        <p>Descolou, apareceu bolha ou rachou sem queda? Dentro de 2 meses, a gente troca <b style="color:var(--gold)">sem custo e sem burocracia</b>. É a nossa confiança no serviço — e no nome TEST.</p>
+        <div class="war-checks">
+          <span class="wcheck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> Aplicação profissional</span>
+          <span class="wcheck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> Produtos 100% testados</span>
+          <span class="wcheck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> Troca sem custo</span>
+        </div>
+        <a class="btn btn-gold" data-wa="Olá! Quero aplicar uma película com garantia de 2 meses. Meu modelo é:" target="_blank" rel="noopener">Aplicar película agora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section id="produtos">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Loja BR Test+ Tech</span>
+      <h2>Produtos <em>testados na bancada</em></h2>
+      <p class="sec-sub">Preços de exemplo da nossa vitrine. Pediu pelo WhatsApp, a gente separa, testa e combina a entrega.</p>
+    </div>
+    <div class="p-toolbar" data-reveal>
+      <div class="p-chips" id="pChips" role="tablist" aria-label="Categorias"></div>
+      <div class="p-tools">
+        <div class="p-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="pSearch" type="search" placeholder="Buscar produto…" aria-label="Buscar produto">
+        </div>
+        <select id="pSort" aria-label="Ordenar produtos">
+          <option value="destaque">Destaques</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="az">A–Z</option>
+        </select>
+      </div>
+      <span id="pCount"></span>
+    </div>
+    <div class="p-grid" id="pGrid"></div>
+  </div>
+</section>
+
+<!-- ================= PROMOS ================= -->
+<section id="promocoes">
+  <div class="wrap">
+    <div class="promo-shell" data-reveal>
+      <div class="promo-top">
+        <div>
+          <span class="eyebrow">Ofertas da semana</span>
+          <h2>Promoções <em>por tempo limitado</em></h2>
+        </div>
+        <div>
+          <div class="count-label">As ofertas terminam em</div>
+          <div class="countdown" role="timer" aria-label="Contagem regressiva das promoções">
+            <div class="cd"><b id="cd-d">00</b><span>dias</span></div>
+            <div class="cd"><b id="cd-h">00</b><span>horas</span></div>
+            <div class="cd"><b id="cd-m">00</b><span>min</span></div>
+            <div class="cd"><b id="cd-s">00</b><span>seg</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="deal-grid">
+        <article class="deal" data-reveal>
+          <span class="deal-off">-27%</span>
+          <span class="deal-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+          <h3>Combo Proteção Total</h3>
+          <p>Película 3D vidro temperado + capinha anti-impacto, aplicadas na hora. Inclui os 2 meses de garantia da película.</p>
+          <div class="deal-price"><s>R$ 54,90</s><strong>R$ 39,90</strong></div>
+          <a class="btn btn-gold" data-wa="Olá! Quero o Combo Proteção Total (película 3D + capinha) por R$ 39,90. Meu modelo é:" target="_blank" rel="noopener">Garantir combo</a>
+        </article>
+        <article class="deal" data-reveal style="--d:.1s">
+          <span class="deal-off">-22%</span>
+          <span class="deal-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4.5" height="7" rx="2"/><rect x="16.5" y="13" width="4.5" height="7" rx="2"/></svg></span>
+          <h3>Semana do Áudio</h3>
+          <p>Fone Bluetooth TWS Pro com estojo carregador, Bluetooth 5.3 e cancelamento de ruído. Testado na bancada antes de levar.</p>
+          <div class="deal-price"><s>R$ 89,90</s><strong>R$ 69,90</strong></div>
+          <a class="btn btn-gold" data-wa="Olá! Quero o Fone Bluetooth TWS Pro da promoção por R$ 69,90." target="_blank" rel="noopener">Aproveitar oferta</a>
+        </article>
+        <article class="deal" data-reveal style="--d:.2s">
+          <span class="deal-off">-20%</span>
+          <span class="deal-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.5"/><circle cx="12" cy="8" r="1.6"/><path d="M12 12.5V17m-4 4h8l-1.5-4h-5z"/></svg></span>
+          <h3>Kit Viagem Seguro</h3>
+          <p>Suporte veicular magnético + carregador veicular duplo. Celular firme no painel e bateria cheia no caminho.</p>
+          <div class="deal-price"><s>R$ 74,80</s><strong>R$ 59,90</strong></div>
+          <a class="btn btn-gold" data-wa="Olá! Quero o Kit Viagem Seguro (suporte magnético + carregador veicular) por R$ 59,90." target="_blank" rel="noopener">Levar o kit</a>
+        </article>
+      </div>
+      <p class="promo-note">* Valores e itens de exemplo da vitrine. Promoções válidas até domingo ou enquanto durar o estoque — confirme disponibilidade pelo WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Q&A ================= -->
+<section id="perguntas">
+  <div class="wrap">
+    <div class="qa-head" data-reveal>
+      <div class="sec-head">
+        <span class="eyebrow">Caixa de perguntas</span>
+        <h2>Pergunte, a gente <em>responde</em></h2>
+        <p class="sec-sub">Mande sua dúvida sobre películas, acessórios ou transferência de dados. Nossa equipe responde e a resposta fica aqui para todo mundo ver.</p>
+      </div>
+      <div class="qa-admin-ctrl">
+        <span id="qaAdminBadge" hidden>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/></svg>
+          MODO ADMIN
+        </span>
+        <button class="btn btn-ghost btn-sm" id="adminBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span id="adminBtnLabel">Área admin</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="qa-layout">
+      <div class="qa-form-card" data-reveal>
+        <h3>Faça sua pergunta</h3>
+        <p>Perguntas respondidas pela equipe aparecem ao lado, publicadas para todos os visitantes.</p>
+        <form id="qaForm" novalidate>
+          <div class="field">
+            <label for="qaName">Seu nome</label>
+            <input id="qaName" type="text" maxlength="40" placeholder="Ex.: Maria S." autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="qaQuestion">Sua pergunta</label>
+            <textarea id="qaQuestion" rows="4" maxlength="400" placeholder="Ex.: A película de hidrogel serve para o meu modelo?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+            Enviar pergunta
+          </button>
+          <div id="qaNote" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M4 12l5 5L20 6"/></svg>
+            <span>Pergunta recebida! Assim que a equipe responder, ela aparece na lista ao lado.</span>
+          </div>
+        </form>
+      </div>
+
+      <div data-reveal style="--d:.1s">
+        <div class="qa-list-head">
+          <h3 id="qaListTitle">Respondidas pela equipe</h3>
+          <div id="qaTabs" hidden></div>
+        </div>
+        <div id="qaList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contato">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Fale com a gente</span>
+      <h2>Contato <em>direto</em></h2>
+      <p class="sec-sub">Você fala com uma pessoa de verdade da BR Test+ Tech. Orçamento, dúvida ou pedido: tudo pelo WhatsApp.</p>
+    </div>
+    <div class="ct-grid">
+      <div class="ct-card main" data-reveal>
+        <span class="ct-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15L2 22l5.2-1.36A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.86l-.3-.18-2.6.68.7-2.53-.2-.32A8 8 0 0 1 12 4Zm-3 3.5c-.2 0-.5.07-.7.35-.24.28-.9.9-.9 2.1s.94 2.4 1.07 2.57c.13.17 1.85 2.9 4.6 3.95 2.28.87 2.74.7 3.24.65.5-.05 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.24-.18-.5-.31s-1.6-.79-1.85-.88c-.25-.09-.43-.13-.6.14-.18.27-.7.88-.85 1.06-.16.18-.31.2-.58.07a7.3 7.3 0 0 1-2.15-1.33 8 8 0 0 1-1.49-1.85c-.15-.27-.02-.41.12-.55.12-.12.27-.31.4-.47.14-.16.18-.27.28-.45.09-.18.05-.34-.02-.48-.07-.13-.6-1.45-.83-1.98-.2-.48-.4-.42-.6-.42Z"/></svg></span>
+        <h3>WhatsApp BR Test+ Tech</h3>
+        <p>Orçamentos, pedidos e dúvidas — resposta rápida em horário comercial.</p>
+        <div class="ct-num">(67) 99893-8299</div>
+        <a class="btn btn-wa" data-wa="Olá! Vim pelo site da BR Test+ Tech e gostaria de atendimento." target="_blank" rel="noopener">Iniciar conversa agora</a>
+      </div>
+      <div class="ct-card" data-reveal style="--d:.1s">
+        <span class="ct-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <h3>Horário de atendimento</h3>
+        <ul class="ct-hours">
+          <li><span>Segunda a sexta</span><b>9h – 19h</b></li>
+          <li><span>Sábado</span><b>9h – 17h</b></li>
+          <li><span>Domingo</span><b>fechado</b></li>
+        </ul>
+      </div>
+      <div class="ct-card" data-reveal style="--d:.2s">
+        <span class="ct-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+        <h3>Onde estamos</h3>
+        <p>Campo Grande – MS. Atendimento na loja e entrega de acessórios combinada pelo WhatsApp. Peça o endereço e a localização atualizada na conversa.</p>
+        <a class="btn btn-ghost btn-sm" style="margin-top:18px" data-wa="Olá! Qual o endereço da BR Test+ Tech hoje?" target="_blank" rel="noopener">Pedir localização →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section id="avaliar">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Nos avalie</span>
+      <h2>Como foi sua <em>experiência?</em></h2>
+      <p class="sec-sub">Sua nota ajuda a equipe BR Test+ Tech a melhorar cada atendimento.</p>
+    </div>
+    <div class="rev-layout">
+      <form id="revForm" class="rev-form" data-reveal novalidate>
+        <h3>Deixe sua avaliação</h3>
+        <p>Conte como foi o atendimento, a aplicação da película ou a compra.</p>
+        <div class="field">
+          <label for="revName">Seu nome</label>
+          <input id="revName" type="text" maxlength="40" placeholder="Ex.: Maria S." autocomplete="name">
+        </div>
+        <div class="field">
+          <label>Sua nota</label>
+          <div class="rev-stars" id="revStars" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
+            <button type="button" class="rev-star" data-star="1" aria-label="1 estrela">★</button>
+            <button type="button" class="rev-star" data-star="2" aria-label="2 estrelas">★</button>
+            <button type="button" class="rev-star" data-star="3" aria-label="3 estrelas">★</button>
+            <button type="button" class="rev-star" data-star="4" aria-label="4 estrelas">★</button>
+            <button type="button" class="rev-star" data-star="5" aria-label="5 estrelas">★</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="revComment">Comentário</label>
+          <textarea id="revComment" rows="4" maxlength="400" placeholder="Escreva sua avaliação..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%">Enviar avaliação</button>
+        <div id="revNote" class="rev-note" hidden>Obrigado! Sua avaliação foi enviada.</div>
+      </form>
+      <div data-reveal style="--d:.1s">
+        <div class="qa-list-head">
+          <span id="revAdminBadge" hidden>MODO ADMIN</span>
+        </div>
+        <div id="revList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a class="brand" href="#inicio"><span class="logo-mark" data-logo style="width:46px;height:46px"></span><span>BR&nbsp;TEST<b>+ TECH</b></span></a>
+        <p>Películas com 2 meses de garantia, capinhas, acessórios testados e transferência de dados segura. Testado. Aprovado. Protegido.</p>
+      </div>
+      <div class="ft-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#promocoes">Promoções</a></li>
+          <li><a href="#perguntas">Perguntas</a></li>
+          <li><a href="#avaliar">Nos avalie</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Troca de películas</a></li>
+          <li><a href="#servicos">Capinhas</a></li>
+          <li><a href="#servicos">Transferência de dados</a></li>
+          <li><a href="#produtos">Acessórios</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a data-wa="Olá! Vim pelo site da BR Test+ Tech." target="_blank" rel="noopener">WhatsApp (67) 99893-8299</a></li>
+          <li><a href="#contato">Campo Grande – MS</a></li>
+          <li><button type="button" data-open-admin>Área administrativa</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© <span id="year">2026</span> <b>BR Test+ Tech</b> — Todos os direitos reservados.</span>
+      <span>Garantia de 2 meses em películas aplicadas na loja.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= FLOATING ================= -->
+<button id="toTop" aria-label="Voltar ao topo">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
+</button>
+<!-- ================= ADMIN MODAL ================= -->
+<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="modal-card" id="adminCard">
+    <button class="modal-x" id="adminClose" aria-label="Fechar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span class="modal-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.2" r="1.4"/></svg></span>
+    <h3 id="adminTitle">Área administrativa</h3>
+    <p>Acesso da equipe BR Test+ Tech para responder e gerenciar as perguntas dos clientes.</p>
+    <form id="adminForm" novalidate>
+      <div class="field">
+        <label for="adminEmail">E-mail</label>
+        <input id="adminEmail" type="email" placeholder="admin@brtest.com" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="adminPw">Senha</label>
+        <input id="adminPw" type="password" placeholder="Digite a senha" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-gold" style="width:100%">Entrar no painel</button>
+      <div id="adminErr" hidden>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5m0 3.5v.1"/></svg>
+        Login inválido. Tente novamente.
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= INSTAGRAM MODAL ================= -->
+<div class="modal" id="igModal" role="dialog" aria-modal="true" aria-labelledby="igTitle">
+  <div class="modal-card ig-card" id="igCard">
+    <button class="modal-x" id="igClose" aria-label="Fechar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span class="modal-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+    <h3 id="igTitle">Instagram BR Test+ Tech</h3>
+    <p>Escolha a loja e acompanhe novidades, promoções e lançamentos.</p>
+    <div class="ig-links">
+      <a href="https://www.instagram.com/brtestsidrocity/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>BR Test Loja Sidrolândia<small>@brtestsidrocity</small></span><span class="ig-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/brtest.navirai/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>BR Test Loja Naviraí<small>@brtest.navirai</small></span><span class="ig-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/br_test_dourados_ms_/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>BR Test Loja Dourados I<small>@br_test_dourados_ms_</small></span><span class="ig-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/br_test_dourados_loja2/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>BR Test Loja Dourados II<small>@br_test_dourados_loja2</small></span><span class="ig-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/brtestbosque.oficiall/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>BR Test Loja Bosque<small>@brtestbosque.oficiall</small></span><span class="ig-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+/* ================================================================
+   BR TEST+ — aplicação completa (loja, promoções, Q&A + admin)
+================================================================ */
+document.addEventListener('DOMContentLoaded', function(){
+(function(){
+'use strict';
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const WA_NUM = '5567998938299';
+const SUPABASE_URL = 'https://btcwcgvbiswotiuyjlat.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_KCtaqELk9HWVQUcy0KGWzg_pDZI3aJL';
+const supabase = (window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const waHref = m => 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(m);
+const money  = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = ts => new Date(ts).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
+
+/* ---------- storage seguro ---------- */
+const store = {
+  get(k,f){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; }catch(e){ return f; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const session = {
+  get(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} },
+  del(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
+};
+
+/* ---------- logo (recriação fiel da marca enviada) ---------- */
+const LOGO = '<svg viewBox="0 0 200 200" width="100%" height="100%" role="img" aria-label="Logo BR Test+ Tech">'
++ '<circle cx="100" cy="100" r="96" fill="#0E2240"/>'
++ '<circle cx="100" cy="100" r="96" fill="none" stroke="#1E3A66" stroke-width="2"/>'
++ '<text x="30" y="96" font-family="Archivo Black, Arial Black, sans-serif" font-size="46" fill="#FFFFFF" letter-spacing="-1">BR</text>'
++ '<text x="30" y="141" font-family="Archivo Black, Arial Black, sans-serif" font-size="42" fill="#FFFFFF" letter-spacing="-1.5">TEST</text>'
++ '<path d="M90 75 H145" stroke="#FFC93C" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
++ '<rect x="145" y="68" width="10" height="14" rx="2.5" fill="#FFFFFF"/>'
++ '<path d="M155 71.5 h9 M155 78.5 h9" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>'
++ '<path d="M90 85 C82 85 82 97 90 97 H124 C136 97 136 105 136 111 V117 C136 125 130 129 124 129" stroke="#FFC93C" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
++ '<rect x="159" y="91" width="15" height="46" rx="2.5" fill="#FFC93C"/>'
++ '<rect x="144" y="106" width="45" height="15" rx="2.5" fill="#FFC93C"/>'
++ '</svg>';
+$$('[data-logo]').forEach(el => el.innerHTML = LOGO);
+const fav = document.createElement('link');
+fav.rel = 'icon'; fav.type = 'image/svg+xml';
+fav.href = 'data:image/svg+xml,' + encodeURIComponent(LOGO);
+document.head.appendChild(fav);
+
+/* ---------- WhatsApp links ---------- */
+$$('[data-wa]').forEach(a => { a.href = waHref(a.dataset.wa); });
+
+/* ---------- ticker ---------- */
+const TK = ['PELÍCULAS 3D','HIDROGEL','CAPINHAS','FONES BLUETOOTH','CARREGADORES TURBO','SUPORTE VEICULAR','TRANSFERÊNCIA DE DADOS','IPHONE • SAMSUNG • XIAOMI • MOTOROLA','GARANTIA DE 2 MESES'];
+const tkHTML = TK.map(t => '<span class="tk">'+t+' <i>+</i></span>').join('');
+$('#tickerTrack').innerHTML = tkHTML + tkHTML;
+
+/* ---------- artes SVG dos produtos ---------- */
+const ART = {
+earbuds:'<svg viewBox="0 0 120 120"><defs><linearGradient id="ga1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A4A85"/><stop offset="1" stop-color="#0E2240"/></linearGradient></defs><rect x="30" y="56" width="60" height="40" rx="13" fill="url(#ga1)" stroke="#5F7BB0" stroke-width="1.6"/><path d="M30 70h60" stroke="#5F7BB0" stroke-width="1.4"/><circle cx="60" cy="83" r="3" fill="#FFC93C"/><circle cx="46" cy="36" r="11" fill="#EAF1FF"/><rect x="42" y="42" width="8" height="16" rx="4" fill="#EAF1FF"/><circle cx="74" cy="36" r="11" fill="#EAF1FF"/><rect x="70" y="42" width="8" height="16" rx="4" fill="#EAF1FF"/><circle cx="46" cy="36" r="4" fill="#39C6FF"/><circle cx="74" cy="36" r="4" fill="#39C6FF"/></svg>',
+wired:'<svg viewBox="0 0 120 120"><circle cx="40" cy="34" r="12" fill="#EAF1FF"/><circle cx="80" cy="34" r="12" fill="#EAF1FF"/><circle cx="40" cy="34" r="4.5" fill="#2E7CF6"/><circle cx="80" cy="34" r="4.5" fill="#2E7CF6"/><path d="M40 46 C40 70 56 66 58 84 M80 46 C80 70 64 66 62 84" stroke="#9FB0D0" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M60 84 v10" stroke="#9FB0D0" stroke-width="3.4" stroke-linecap="round"/><rect x="55" y="94" width="10" height="14" rx="3" fill="#FFC93C"/><path d="M60 108 v6" stroke="#FFC93C" stroke-width="3.4" stroke-linecap="round"/></svg>',
+charger:'<svg viewBox="0 0 120 120"><defs><linearGradient id="ga3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F7FF"/><stop offset="1" stop-color="#B9C6E4"/></linearGradient></defs><rect x="47" y="14" width="7" height="16" rx="2.5" fill="#9FB0D0"/><rect x="66" y="14" width="7" height="16" rx="2.5" fill="#9FB0D0"/><rect x="38" y="28" width="44" height="60" rx="12" fill="url(#ga3)"/><path d="M62 40 L50 60 h9 l-4 16 14-22 h-9 z" fill="#F5A300"/><rect x="50" y="92" width="20" height="7" rx="3.5" fill="#0E2240" stroke="#5F7BB0" stroke-width="1.4"/><text x="60" y="112" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="#39C6FF">20W</text></svg>',
+cable:'<svg viewBox="0 0 120 120"><path d="M24 84 C44 40 76 104 96 52" stroke="#39C6FF" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M24 84 C44 40 76 104 96 52" stroke="#0E2240" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="4 7"/><rect x="12" y="80" width="18" height="12" rx="4" fill="#FFC93C" transform="rotate(-24 21 86)"/><rect x="90" y="42" width="18" height="12" rx="4" fill="#FFC93C" transform="rotate(-28 99 48)"/><rect x="103" y="40" width="8" height="6" rx="2" fill="#EAF1FF" transform="rotate(-28 107 43)"/></svg>',
+carcharger:'<svg viewBox="0 0 120 120"><defs><linearGradient id="ga5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A4A85"/><stop offset="1" stop-color="#0E2240"/></linearGradient></defs><rect x="40" y="22" width="40" height="46" rx="11" fill="url(#ga5)" stroke="#5F7BB0" stroke-width="1.6"/><circle cx="60" cy="38" r="9" fill="none" stroke="#FFC93C" stroke-width="2.4"/><rect x="50" y="54" width="20" height="6" rx="3" fill="#39C6FF"/><path d="M50 68 h20 l-4 18 h-12 z" fill="#9FB0D0"/><rect x="55" y="86" width="10" height="12" rx="3" fill="#5F7BB0"/><circle cx="60" cy="38" r="3" fill="#FFC93C"/></svg>',
+mountmag:'<svg viewBox="0 0 120 120"><circle cx="60" cy="42" r="22" fill="#14305C" stroke="#5F7BB0" stroke-width="1.6"/><circle cx="60" cy="42" r="14" fill="none" stroke="#FFC93C" stroke-width="2.6"/><circle cx="60" cy="42" r="4.5" fill="#FFC93C"/><circle cx="60" cy="24" r="2" fill="#39C6FF"/><circle cx="78" cy="42" r="2" fill="#39C6FF"/><circle cx="60" cy="60" r="2" fill="#39C6FF"/><circle cx="42" cy="42" r="2" fill="#39C6FF"/><path d="M60 64 v16" stroke="#9FB0D0" stroke-width="5" stroke-linecap="round"/><rect x="42" y="82" width="36" height="13" rx="6" fill="#2A4A85" stroke="#5F7BB0" stroke-width="1.4"/><path d="M48 95 l-4 10 M72 95 l4 10" stroke="#9FB0D0" stroke-width="4" stroke-linecap="round"/></svg>',
+deskstand:'<svg viewBox="0 0 120 120"><rect x="32" y="92" width="56" height="10" rx="5" fill="#2A4A85" stroke="#5F7BB0" stroke-width="1.4"/><path d="M60 92 L52 60" stroke="#9FB0D0" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-12 62 42)"><rect x="44" y="18" width="36" height="52" rx="8" fill="#14305C" stroke="#5F7BB0" stroke-width="1.6"/><rect x="49" y="24" width="26" height="40" rx="4" fill="#0A4A66"/><path d="M49 40 l26 -12" stroke="#39C6FF" stroke-width="2.4"/><circle cx="62" cy="58" r="2.4" fill="#FFC93C"/></g></svg>',
+caseclear:'<svg viewBox="0 0 120 120"><rect x="38" y="18" width="44" height="84" rx="13" fill="rgba(57,198,255,.14)" stroke="#B9E4FF" stroke-width="2.2"/><rect x="44" y="25" width="17" height="22" rx="6" fill="rgba(244,247,255,.16)" stroke="#B9E4FF" stroke-width="1.6"/><circle cx="50" cy="32" r="3.4" fill="#0E2240" stroke="#B9E4FF" stroke-width="1.2"/><circle cx="56" cy="40" r="3.4" fill="#0E2240" stroke="#B9E4FF" stroke-width="1.2"/><path d="M44 96 l32 -66" stroke="rgba(255,255,255,.5)" stroke-width="4" stroke-linecap="round"/><path d="M52 98 l26 -54" stroke="rgba(255,201,60,.55)" stroke-width="2.4" stroke-linecap="round"/><rect x="80" y="42" width="4" height="14" rx="2" fill="#B9E4FF"/></svg>',
+casewallet:'<svg viewBox="0 0 120 120"><defs><linearGradient id="ga9" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5CFF"/><stop offset="1" stop-color="#2A2A6E"/></linearGradient></defs><rect x="34" y="20" width="52" height="80" rx="11" fill="url(#ga9)"/><rect x="34" y="20" width="52" height="80" rx="11" fill="none" stroke="#B9A8FF" stroke-width="1.6" stroke-dasharray="3 4"/><path d="M34 44 h52" stroke="#B9A8FF" stroke-width="1.6"/><rect x="42" y="56" width="36" height="7" rx="3.5" fill="rgba(255,201,60,.85)"/><rect x="42" y="68" width="26" height="7" rx="3.5" fill="rgba(244,247,255,.4)"/><circle cx="76" cy="32" r="4" fill="#FFC93C"/></svg>',
+glass:'<svg viewBox="0 0 120 120"><rect x="38" y="16" width="44" height="88" rx="12" fill="#14305C" stroke="#5F7BB0" stroke-width="1.6"/><rect x="43" y="22" width="34" height="76" rx="8" fill="#0A4A66"/><path d="M43 66 L77 30 v14 L43 80 z" fill="rgba(255,255,255,.28)"/><path d="M43 88 L77 52 v8 L43 96 z" fill="rgba(255,201,60,.3)"/><path d="M84 66 l12 4.5 v7 c0 7-5 12-12 15.5 -7-3.5-12-8.5-12-15.5 v-7 z" fill="#FFC93C"/><path d="M78 78 l4.5 4.5 8-9" stroke="#0E2240" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+hydrogel:'<svg viewBox="0 0 120 120"><path d="M30 30 C50 20 70 40 90 28 L90 84 C70 96 50 76 30 88 Z" fill="rgba(57,198,255,.2)" stroke="#39C6FF" stroke-width="2"/><path d="M36 42 C54 34 68 50 84 40 M36 58 C54 50 68 66 84 56 M36 74 C54 66 68 82 84 72" stroke="rgba(185,228,255,.6)" stroke-width="1.8" fill="none"/><path d="M60 96 c-6 8-6 12 0 14 6-2 6-6 0-14z" fill="#39C6FF"/><circle cx="60" cy="106" r="2" fill="#0E2240"/></svg>',
+powerbank:'<svg viewBox="0 0 120 120"><defs><linearGradient id="ga12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A4A85"/><stop offset="1" stop-color="#0B1530"/></linearGradient></defs><rect x="36" y="20" width="48" height="80" rx="13" fill="url(#ga12)" stroke="#5F7BB0" stroke-width="1.6"/><circle cx="48" cy="34" r="3" fill="#FFC93C"/><circle cx="58" cy="34" r="3" fill="#FFC93C"/><circle cx="68" cy="34" r="3" fill="#FFC93C"/><circle cx="78" cy="34" r="3" fill="#39C6FF"/><path d="M63 48 L52 66 h8 l-3 14 12-19 h-8 z" fill="#FFC93C"/><rect x="46" y="86" width="12" height="6" rx="3" fill="#0A1730" stroke="#5F7BB0" stroke-width="1.2"/><rect x="64" y="86" width="12" height="6" rx="3" fill="#0A1730" stroke="#5F7BB0" stroke-width="1.2"/><text x="60" y="114" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="#9FB0D0">10.000 mAh</text></svg>'
+};
+
+/* ---------- catálogo (itens de exemplo) ---------- */
+const PRODUCTS = [
+ {id:1, name:'Fone Bluetooth TWS Pro', cat:'Fones', price:89.90, old:129.90, badge:'promo', art:'earbuds', desc:'Bluetooth 5.3 • estojo carregador • cancelamento de ruído'},
+ {id:2, name:'Película 3D Vidro Temperado', cat:'Películas', price:25.00, old:null, badge:'war', art:'glass', desc:'Cobertura total • 9H • aplicação inclusa na loja'},
+ {id:3, name:'Carregador Turbo 20W USB-C', cat:'Carregadores', price:49.90, old:69.90, badge:'hot', art:'charger', desc:'PD carga rápida • iPhone e Android • bivolt'},
+ {id:4, name:'Suporte Veicular Magnético', cat:'Suportes', price:39.90, old:54.90, badge:'promo', art:'mountmag', desc:'Ímã forte • gira 360° • saída de ar do painel'},
+ {id:5, name:'Capinha Anti-Impacto Transparente', cat:'Capinhas', price:29.90, old:null, badge:'new', art:'caseclear', desc:'Bordas reforçadas • não amarela • +200 modelos'},
+ {id:6, name:'Película Hidrogel Universal', cat:'Películas', price:35.00, old:null, badge:'war', art:'hydrogel', desc:'Recorte na hora • autorregenerativa • tela curva'},
+ {id:7, name:'Power Bank 10.000mAh', cat:'Carregadores', price:99.90, old:139.90, badge:'promo', art:'powerbank', desc:'2 saídas • carga rápida • indicador de bateria'},
+ {id:8, name:'Cabo USB-C Reforçado 1m', cat:'Carregadores', price:19.90, old:null, badge:null, art:'cable', desc:'Nylon trançado • 3A • pontas reforçadas'},
+ {id:9, name:'Fone de Ouvido com Fio P2', cat:'Fones', price:24.90, old:null, badge:null, art:'wired', desc:'Graves reforçados • microfone • universal'},
+ {id:10, name:'Suporte de Mesa Articulado', cat:'Suportes', price:29.90, old:null, badge:'new', art:'deskstand', desc:'Altura ajustável • antiderrapante • vídeo e chamada'},
+ {id:11, name:'Carregador Veicular Duplo', cat:'Carregadores', price:34.90, old:null, badge:null, art:'carcharger', desc:'2 USB • carga simultânea • LED indicador'},
+ {id:12, name:'Capinha Carteira Premium', cat:'Capinhas', price:44.90, old:null, badge:null, art:'casewallet', desc:'Porta-cartões • fecho magnético • couro sintético'}
+];
+const CATS = ['Todos','Películas','Capinhas','Fones','Carregadores','Suportes'];
+const BADGE_TXT = {promo:'Promoção', new:'Novo', hot:'Mais vendido', war:'2 meses garantia'};
+let pState = {cat:'Todos', q:'', sort:'destaque'};
+
+function renderChips(){
+  $('#pChips').innerHTML = CATS.map(c =>
+    '<button class="pchip'+(pState.cat===c?' active':'')+'" data-cat="'+c+'" role="tab" aria-selected="'+(pState.cat===c)+'">'+c+'</button>'
+  ).join('');
+}
+function productCard(p, i){
+  const off = p.old ? Math.round((1 - p.price/p.old)*100) : 0;
+  const msg = 'Olá! Vim pelo site da BR Test+ Tech e quero pedir: ' + p.name + ' — ' + money(p.price) + '.';
+  return '<article class="p-card" style="animation-delay:'+(i*0.05)+'s">'
+    + (p.badge ? '<span class="p-badge '+p.badge+'">'+BADGE_TXT[p.badge]+'</span>' : '')
+    + '<div class="p-art">'+ART[p.art]+'</div>'
+    + '<div class="p-body"><span class="p-cat">'+p.cat+'</span><h3>'+p.name+'</h3><p class="p-desc">'+p.desc+'</p>'
+    + '<div class="p-price">'+(p.old?'<s>'+money(p.old)+'</s>':'')+'<strong>'+money(p.price)+'</strong>'+(off?'<span class="off">-'+off+'%</span>':'')+'</div>'
+    + '<a class="btn btn-gold btn-sm p-buy" target="_blank" rel="noopener" href="'+waHref(msg)+'">'
+    + '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15L2 22l5.2-1.36A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.86l-.3-.18-2.6.68.7-2.53-.2-.32A8 8 0 0 1 12 4Z"/></svg>'
+    + 'Pedir no WhatsApp</a></div></article>';
+}
+function renderProducts(){
+  let list = PRODUCTS.filter(p =>
+    (pState.cat==='Todos' || p.cat===pState.cat) &&
+    (!pState.q || p.name.toLowerCase().includes(pState.q) || p.desc.toLowerCase().includes(pState.q))
+  );
+  if(pState.sort==='menor') list = list.slice().sort((a,b)=>a.price-b.price);
+  else if(pState.sort==='maior') list = list.slice().sort((a,b)=>b.price-a.price);
+  else if(pState.sort==='az') list = list.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+  $('#pCount').textContent = list.length + (list.length===1?' produto encontrado':' produtos encontrados');
+  $('#pGrid').innerHTML = list.length
+    ? list.map(productCard).join('')
+    : '<div class="p-empty"><b>Nenhum produto encontrado</b>Tente outra busca ou categoria.<br><button class="btn btn-ghost btn-sm" id="pReset">Limpar filtros</button></div>';
+  const rst = $('#pReset');
+  if(rst) rst.addEventListener('click', ()=>{ pState={cat:'Todos',q:'',sort:'destaque'}; $('#pSearch').value=''; $('#pSort').value='destaque'; renderChips(); renderProducts(); });
+}
+$('#pChips').addEventListener('click', e=>{
+  const b = e.target.closest('[data-cat]'); if(!b) return;
+  pState.cat = b.dataset.cat; renderChips(); renderProducts();
+});
+$('#pSearch').addEventListener('input', e=>{ pState.q = e.target.value.trim().toLowerCase(); renderProducts(); });
+$('#pSort').addEventListener('change', e=>{ pState.sort = e.target.value; renderProducts(); });
+
+/* ---------- countdown das promoções (até domingo 23:59) ---------- */
+function promoEnd(){
+  const n = new Date();
+  const t = new Date(n.getFullYear(), n.getMonth(), n.getDate() + ((7 - n.getDay()) % 7), 23, 59, 59);
+  if(t <= n) t.setDate(t.getDate() + 7);
+  return t;
+}
+let end = promoEnd();
+function tick(){
+  let ms = end - Date.now();
+  if(ms < 0){ end = promoEnd(); ms = end - Date.now(); }
+  const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60, s = Math.floor(ms/1e3)%60;
+  $('#cd-d').textContent = String(d).padStart(2,'0');
+  $('#cd-h').textContent = String(h).padStart(2,'0');
+  $('#cd-m').textContent = String(m).padStart(2,'0');
+  $('#cd-s').textContent = String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- Q&A + ADMIN ---------- */
+const QA_KEY = 'brtest_qa_v1';
+const DAY = 864e5, now = Date.now();
+const SEED = [
+ {id:'q1', name:'Carlos M.', question:'A película de hidrogel serve para qualquer modelo de celular?', answer:'Sim! Trabalhamos com hidrogel recortado na hora para mais de 300 modelos, incluindo iPhone, Samsung, Xiaomi e Motorola. E toda película tem 2 meses de garantia contra descolamento e bolhas.', status:'answered', createdAt:now-9*DAY, answeredAt:now-8*DAY},
+ {id:'q2', name:'Ana P.', question:'Vocês passam o WhatsApp do celular antigo para o novo sem perder as conversas?', answer:'Passamos sim! Fazemos a transferência completa de WhatsApp, fotos, contatos e aplicativos com backup verificado. Leva em média 40 minutos e seus dados não saem da loja.', status:'answered', createdAt:now-6*DAY, answeredAt:now-6*DAY},
+ {id:'q3', name:'João V.', question:'Quanto tempo demora para aplicar uma película?', answer:'A aplicação leva de 10 a 15 minutos, com limpeza da tela e teste de toque no final. Se aparecer bolha ou descolar em até 2 meses, trocamos sem custo.', status:'answered', createdAt:now-4*DAY, answeredAt:now-3*DAY},
+ {id:'q4', name:'Fernanda L.', question:'O suporte veicular magnético segura celular com capinha?', answer:'Segura sim, inclusive com capinhas anti-impacto de até 3 mm. Para capinhas muito grossas indicamos o modelo com garra — temos os dois na loja e você pode testar antes de levar.', status:'answered', createdAt:now-2*DAY, answeredAt:now-1*DAY},
+ {id:'q5', name:'Ricardo S.', question:'Vocês têm carregador turbo para iPhone 15?', answer:'', status:'pending', createdAt:now-1*DAY, answeredAt:null},
+ {id:'q6', name:'Marina T.', question:'Fazem entrega de capinha no bairro ou só retirada na loja?', answer:'', status:'pending', createdAt:now-3*36e5, answeredAt:null}
+];
+let qa = [];
+let isAdmin = session.get('brtest_admin') === '1';
+async function checkSession() {
+  if(!supabase) return;
+  const { data } = await supabase.auth.getSession();
+  isAdmin = !!data.session;
+  if (isAdmin) session.set('brtest_admin', '1');
+  else session.del('brtest_admin');
+  await loadQA();
+  await loadReviews();
+  renderQA();
+  renderReviews();
+}
+async function loadQA() {
+  if(!supabase) return;
+  const { data, error } = await supabase.from('qa').select('*').order('created_at', { ascending: false });
+  if(!error && data) qa = data.map(r => ({ ...r, createdAt: r.created_at, answeredAt: r.answered_at }));
+}
+if(supabase){
+  supabase.auth.onAuthStateChange((_event, s) => {
+    isAdmin = !!s;
+    if (isAdmin) session.set('brtest_admin', '1');
+    else session.del('brtest_admin');
+    Promise.all([loadQA(), loadReviews()]).then(()=>{ renderQA(); renderReviews(); });
+  });
+}
+let qaTab = 'pending', editingId = null, confirmDel = null, delTimer = null;
+const saveQA = () => {};
+
+const icoCheck = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
+const icoClock = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>';
+function qaCard(q){
+  const initial = esc((q.name||'?').trim().charAt(0).toUpperCase());
+  let body = '';
+  if(isAdmin){
+    if(q.status==='answered' && editingId!==q.id){
+      body = '<div class="qa-a"><span class="qa-a-tag">'+icoCheck+' BR TEST+ respondeu</span><p>'+esc(q.answer)+'</p></div>'
+        + '<div class="qa-actions" style="margin-top:12px">'
+        + '<button class="btn btn-ghost btn-sm" data-act="edit" data-id="'+q.id+'">Editar resposta</button>'
+        + '<button class="btn btn-danger btn-sm'+(confirmDel===q.id?' arm':'')+'" data-act="del" data-id="'+q.id+'">'+(confirmDel===q.id?'Confirmar exclusão':'Excluir')+'</button></div>';
+    } else {
+      const val = editingId===q.id ? esc(q.answer) : '';
+      body = '<div class="qa-admin-box"><textarea id="ta-'+q.id+'" placeholder="Escreva a resposta da equipe…">'+val+'</textarea>'
+        + '<div class="qa-actions">'
+        + '<button class="btn btn-gold btn-sm" data-act="'+(editingId===q.id?'save':'publish')+'" data-id="'+q.id+'">'+(editingId===q.id?'Salvar alteração':'Publicar resposta')+'</button>'
+        + (editingId===q.id ? '<button class="btn btn-ghost btn-sm" data-act="cancel" data-id="'+q.id+'">Cancelar</button>' : '')
+        + '<button class="btn btn-danger btn-sm'+(confirmDel===q.id?' arm':'')+'" data-act="del" data-id="'+q.id+'">'+(confirmDel===q.id?'Confirmar exclusão':'Excluir')+'</button>'
+        + '</div></div>';
+    }
+  } else if(q.status==='answered'){
+    body = '<div class="qa-a"><span class="qa-a-tag">'+icoCheck+' BR TEST+ respondeu</span><p>'+esc(q.answer)+'</p></div>';
+  } else {
+    body = '<div class="qa-wait">'+icoClock+' Aguardando resposta da equipe BR Test+ Tech…</div>';
+  }
+  return '<article class="qa-card '+q.status+'">'
+    + '<div class="qa-top"><span class="qa-avatar">'+initial+'</span><div><strong>'+esc(q.name)+'</strong><time>'+fmtDate(q.createdAt)+'</time></div>'
+    + '<span class="qa-status '+q.status+'">'+(q.status==='answered'?'Respondida':'Aguardando')+'</span></div>'
+    + '<p class="qa-q">'+esc(q.question)+'</p>' + body + '</article>';
+}
+function renderQA(){
+  const pend = qa.filter(q=>q.status==='pending').length;
+  const ans  = qa.filter(q=>q.status==='answered').length;
+  $('#qaAdminBadge').hidden = !isAdmin;
+  $('#adminBtnLabel').textContent = isAdmin ? 'Sair do admin' : 'Área admin';
+  $('#qaTabs').hidden = !isAdmin;
+  $('#qaListTitle').textContent = isAdmin ? 'Gerenciar perguntas' : 'Respondidas pela equipe';
+  if(isAdmin){
+    $('#qaTabs').innerHTML =
+      '<button class="qtab'+(qaTab==='pending'?' active':'')+'" data-tab="pending">Pendentes<span class="n">'+pend+'</span></button>'
+    + '<button class="qtab'+(qaTab==='answered'?' active':'')+'" data-tab="answered">Respondidas<span class="n">'+ans+'</span></button>'
+    + '<button class="qtab'+(qaTab==='all'?' active':'')+'" data-tab="all">Todas<span class="n">'+qa.length+'</span></button>';
+  }
+  let list = isAdmin
+    ? (qaTab==='all' ? qa.slice() : qa.filter(q=>q.status===qaTab))
+    : qa.slice();
+  list.sort((a,b)=>{
+    const pa = a.status==='pending' ? 1 : 0, pb = b.status==='pending' ? 1 : 0;
+    if(pa!==pb) return pb-pa;
+    const da = new Date(a.answeredAt||a.createdAt).getTime() || 0;
+    const db = new Date(b.answeredAt||b.createdAt).getTime() || 0;
+    return db-da;
+  });
+  $('#qaList').innerHTML = list.length
+    ? list.map(qaCard).join('')
+    : '<div class="qa-empty">'+(isAdmin && qaTab==='pending' ? 'Nenhuma pergunta pendente. Tudo respondido! ✓' : 'Ainda não há perguntas aqui.')+'</div>';
+}
+$('#qaTabs').addEventListener('click', e=>{
+  const b = e.target.closest('[data-tab]'); if(!b) return;
+  qaTab = b.dataset.tab; editingId = null; confirmDel = null; renderQA();
+});
+$('#qaList').addEventListener('click', async e=>{
+  const btn = e.target.closest('[data-act]'); if(!btn || !isAdmin) return;
+  const id = btn.dataset.id, act = btn.dataset.act;
+  const q = qa.find(x=>x.id===id); if(!q) return;
+  if(act==='publish' || act==='save'){
+    const ta = $('#ta-'+id);
+    const val = ta ? ta.value.trim() : '';
+    if(val.length < 5){ toast('Escreva uma resposta com pelo menos 5 caracteres.','error'); if(ta) ta.focus(); return; }
+    q.answer = val; q.status = 'answered'; q.answeredAt = new Date().toISOString();
+    editingId = null;
+    if(supabase) await supabase.from('qa').update({ answer: val, status: 'answered', answered_at: new Date().toISOString() }).eq('id', id);
+    renderQA();
+    toast(act==='save' ? 'Resposta atualizada.' : 'Resposta publicada para todos os visitantes.','success');
+  }
+  else if(act==='edit'){ editingId = id; confirmDel = null; renderQA(); const ta=$('#ta-'+id); if(ta){ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);} }
+  else if(act==='cancel'){ editingId = null; renderQA(); }
+  else if(act==='del'){
+    if(confirmDel !== id){
+      confirmDel = id; renderQA();
+      clearTimeout(delTimer);
+      delTimer = setTimeout(()=>{ if(confirmDel===id){ confirmDel=null; renderQA(); } }, 3200);
+    } else {
+      qa = qa.filter(x=>x.id!==id); confirmDel = null; editingId = null;
+      if(supabase) await supabase.from('qa').delete().eq('id', id);
+      renderQA(); toast('Pergunta excluída.','info');
+    }
+  }
+});
+$('#qaForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const name = $('#qaName').value.trim(), question = $('#qaQuestion').value.trim();
+  if(name.length < 2){ toast('Digite seu nome para enviar a pergunta.','error'); $('#qaName').focus(); return; }
+  if(question.length < 10){ toast('Sua pergunta precisa ter pelo menos 10 caracteres.','error'); $('#qaQuestion').focus(); return; }
+  const newId = 'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  qa.push({ id:newId, name, question, answer:'', status:'pending', created_at:new Date().toISOString(), answered_at:null, createdAt:new Date().toISOString(), answeredAt:null });
+  if(supabase) await supabase.from('qa').insert([{ id:newId, name, question, status:'pending' }]);
+  $('#qaName').value=''; $('#qaQuestion').value='';
+  const note = $('#qaNote'); note.hidden = false;
+  setTimeout(()=>{ note.hidden = true; }, 6000);
+  if(isAdmin){ qaTab='pending'; }
+  renderQA();
+  toast('Pergunta enviada! A equipe responde em breve.','success');
+});
+/* ---------- REVIEWS / AVALIAÇÕES ---------- */
+let reviews = [], revRating = 0;
+async function loadReviews(){
+  if(!supabase) return;
+  const { data, error } = await supabase.from('reviews').select('*').order('created_at', { ascending: false });
+  if(!error && data) reviews = data;
+}
+function revCard(r){
+  const stars = '★'.repeat(r.rating) + '☆'.repeat(5-r.rating);
+  const del = isAdmin ? '<div class="qa-actions" style="margin-top:12px"><button class="btn btn-danger btn-sm" data-revdel="'+r.id+'">Excluir avaliação</button></div>' : '';
+  return '<article class="rev-card '+(r.rating===5?'five':'low')+'">'
+    + '<div class="rev-stars-small">'+stars+'</div>'
+    + '<p>'+esc(r.comment)+'</p>'
+    + '<div class="rev-meta"><strong>'+esc(r.name)+'</strong><time>'+fmtDate(r.created_at)+'</time>'
+    + (isAdmin ? '<span class="qa-status '+(r.rating===5?'answered':'pending')+'">'+(r.rating===5?'5 estrelas':r.rating+' estrelas')+'</span>' : '')
+    + '</div>' + del + '</article>';
+}
+function renderReviews(){
+  $('#revAdminBadge').hidden = !isAdmin;
+  const list = isAdmin ? reviews.slice() : reviews.filter(r=>r.rating===5);
+  $('#revList').innerHTML = list.length
+    ? list.map(revCard).join('')
+    : '<div class="qa-empty">'+(isAdmin ? 'Nenhuma avaliação recebida ainda.' : 'Ainda não há avaliações.')+'</div>';
+}
+$$('#revStars .rev-star').forEach(b=>b.addEventListener('click', ()=>{
+  revRating = Number(b.dataset.star);
+  $$('#revStars .rev-star').forEach(s=>s.classList.toggle('on', Number(s.dataset.star)<=revRating));
+}));
+$('#revForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const name = $('#revName').value.trim(), comment = $('#revComment').value.trim();
+  if(name.length < 2){ toast('Digite seu nome para avaliar.','error'); $('#revName').focus(); return; }
+  if(!revRating){ toast('Escolha de 1 a 5 estrelas.','error'); return; }
+  if(comment.length < 5){ toast('Escreva um comentário com pelo menos 5 caracteres.','error'); $('#revComment').focus(); return; }
+  const newId = 'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const created = new Date().toISOString();
+  reviews.push({ id:newId, name, rating:revRating, comment, created_at:created });
+  if(supabase) await supabase.from('reviews').insert([{ id:newId, name, rating:revRating, comment }]);
+  $('#revName').value=''; $('#revComment').value=''; revRating=0;
+  $$('#revStars .rev-star').forEach(s=>s.classList.remove('on'));
+  const note = $('#revNote'); note.hidden = false;
+  setTimeout(()=>{ note.hidden = true; }, 6000);
+  renderReviews(); toast('Avaliação enviada. Obrigado!','success');
+});
+$('#revList').addEventListener('click', async e=>{
+  if(!isAdmin) return;
+  const btn = e.target.closest('[data-revdel]'); if(!btn) return;
+  if(!confirm('Excluir esta avaliação?')) return;
+  const id = btn.dataset.revdel;
+  reviews = reviews.filter(r=>r.id!==id);
+  if(supabase) await supabase.from('reviews').delete().eq('id', id);
+  renderReviews(); toast('Avaliação excluída.','info');
+});
+
+/* ---------- modal admin ---------- */
+const modal = $('#adminModal');
+function openModal(){ modal.classList.add('open'); document.body.classList.add('lock'); $('#adminErr').hidden = true; setTimeout(()=>$('#adminEmail').focus(), 250); }
+function closeModal(){ modal.classList.remove('open'); document.body.classList.remove('lock'); $('#adminPw').value=''; }
+function tryAdmin(){
+  if(isAdmin){
+    if(supabase) supabase.auth.signOut();
+    isAdmin = false; session.del('brtest_admin'); editingId = null; confirmDel = null;
+    renderQA(); renderReviews(); toast('Você saiu do modo administrador.','info');
+  } else openModal();
+}
+$('#adminBtn').addEventListener('click', tryAdmin);
+$$('[data-open-admin]').forEach(b=>b.addEventListener('click', tryAdmin));
+$('#adminClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e=>{ if(e.target===modal) closeModal(); });
+$('#adminForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  if(!supabase){ $('#adminErr').hidden = false; return; }
+  const email = $('#adminEmail') ? $('#adminEmail').value.trim() : '';
+  const password = $('#adminPw').value;
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if(error){
+    $('#adminErr').hidden = false;
+    const card = $('#adminCard'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    $('#adminPw').select();
+    return;
+  }
+  isAdmin = true; session.set('brtest_admin','1'); qaTab = 'pending';
+  closeModal(); renderQA(); renderReviews(); toast('Modo administrador ativado. Bem-vindo, equipe BR Test+ Tech!','success');
+});
+/* ---------- modal instagram ---------- */
+const igModal = $('#igModal');
+function openIg(){ igModal.classList.add('open'); document.body.classList.add('lock'); $('#igBtn').setAttribute('aria-expanded','true'); }
+function closeIg(){ igModal.classList.remove('open'); document.body.classList.remove('lock'); $('#igBtn').setAttribute('aria-expanded','false'); }
+$('#igBtn').addEventListener('click', openIg);
+$('#igClose').addEventListener('click', closeIg);
+igModal.addEventListener('click', e=>{ if(e.target===igModal) closeIg(); });
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ closeModal(); closeIg(); closeMenu(); }
+});
+/* ---------- toasts ---------- */
+const T_ICONS = {
+ success:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16.5 9"/></svg>',
+ info:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.1"/></svg>',
+ error:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5m0 3.5v.1"/></svg>'
+};
+function toast(msg, type){
+  type = type || 'success';
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = '<span class="t-ico">'+T_ICONS[type]+'</span><span>'+esc(msg)+'</span>';
+  $('#toasts').appendChild(t);
+  requestAnimationFrame(()=>t.classList.add('on'));
+  setTimeout(()=>{ t.classList.remove('on'); setTimeout(()=>t.remove(), 380); }, 3600);
+}
+
+/* ---------- nav / scroll / progresso ---------- */
+const nav = $('#nav'), prog = $('#progress'), toTop = $('#toTop');
+let scrollRaf = null;
+function onScroll(){
+  if(scrollRaf) return;
+  scrollRaf = requestAnimationFrame(()=>{
+    scrollRaf = null;
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 10);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (y/h)*100 : 0) + '%';
+    toTop.classList.toggle('show', y > 600);
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+toTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+const secObs = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      $$('.nav-link').forEach(l=>l.classList.toggle('active', l.getAttribute('href') === '#'+en.target.id));
+    }
+  });
+},{rootMargin:'-40% 0px -55% 0px'});
+['inicio','servicos','produtos','promocoes','perguntas','avaliar','contato'].forEach(id=>{ const el=document.getElementById(id); if(el) secObs.observe(el); });
+
+/* ---------- reveals ---------- */
+if(window.matchMedia('(max-width:860px), (prefers-reduced-motion: reduce)').matches){
+  $$('[data-reveal]').forEach(el=>el.classList.add('in'));
+} else {
+  const rObs = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); rObs.unobserve(en.target); } });
+  },{threshold:.12});
+  $$('[data-reveal]').forEach(el=>rObs.observe(el));
+}
+
+/* ---------- parallax do hero ---------- */
+const hero = $('#inicio');
+const finePointer = window.matchMedia('(pointer:fine)').matches;
+const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(finePointer && !noMotion){
+  let raf = null;
+  hero.addEventListener('pointermove', e=>{
+    if(raf) return;
+    raf = requestAnimationFrame(()=>{
+      raf = null;
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - .5;
+      const y = (e.clientY - r.top)/r.height - .5;
+      $$('.plx').forEach(el=>{
+        const d = parseFloat(el.dataset.depth) || 12;
+        el.style.transform = 'translate('+(x*d).toFixed(1)+'px,'+(y*d).toFixed(1)+'px)';
+      });
+    });
+  });
+  hero.addEventListener('pointerleave', ()=>{ $$('.plx').forEach(el=>el.style.transform=''); });
+}
+
+/* ---------- menu mobile ---------- */
+const mm = $('#mobileMenu'), menuBtn = $('#menuBtn');
+function openMenu(){ mm.classList.add('open'); mm.setAttribute('aria-hidden','false'); menuBtn.setAttribute('aria-expanded','true'); document.body.classList.add('lock'); }
+function closeMenu(){ mm.classList.remove('open'); mm.setAttribute('aria-hidden','true'); menuBtn.setAttribute('aria-expanded','false'); document.body.classList.remove('lock'); }
+menuBtn.addEventListener('click', openMenu);
+$('#mmClose').addEventListener('click', closeMenu);
+$$('#mobileMenu a').forEach(a=>a.addEventListener('click', closeMenu));
+
+/* ---------- init ---------- */
+$('#year').textContent = new Date().getFullYear();
+renderChips();
+renderProducts();
+if(supabase) checkSession(); else { renderQA(); renderReviews(); }
+})();
+});
+</script>
+</body>
+</html>
